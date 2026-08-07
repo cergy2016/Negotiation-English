@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Negotiation English — Practice & Transfer System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4EDE0; --bg-2: #EDE3D2; --bg-3: #E5DAC5;
+      --surface: #FFFFFF; --surface-2: #FBF6EC;
+      --ink: #1B2A3A; --ink-2: #3A4D60; --muted: #6B7B8A;
+      --line: rgba(27,42,58,.1); --line-strong: rgba(27,42,58,.18);
+      --accent: #C77B4A; --accent-2: #A86535; --accent-soft: #EFD9C2; --accent-tint: rgba(199,123,74,.1);
+      --success: #5A8A6F; --success-soft: #DDEBDF;
+      --warning: #C28A3E; --warning-soft: #F3E5CC;
+      --danger: #B85450; --danger-soft: #F1D8D6;
+      --shadow-sm: 0 1px 2px rgba(27,42,58,.04),0 1px 3px rgba(27,42,58,.06);
+      --shadow-md: 0 4px 6px rgba(27,42,58,.04),0 10px 24px rgba(27,42,58,.07);
+      --shadow-lg: 0 8px 16px rgba(27,42,58,.05),0 24px 48px rgba(27,42,58,.1);
+      --radius: 16px; --radius-sm: 10px; --radius-lg: 24px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-ui: 'Manrope', system-ui, -apple-system, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0E1A26; --bg-2: #152434; --bg-3: #1B2D40;
+      --surface: #162535; --surface-2: #1B2D40;
+      --ink: #F1E9DA; --ink-2: #C9BBA8; --muted: #8295A8;
+      --line: rgba(241,233,218,.08); --line-strong: rgba(241,233,218,.15);
+      --accent: #E09868; --accent-2: #C77B4A; --accent-soft: #2D2418; --accent-tint: rgba(224,152,104,.13);
+      --success: #7BB090; --success-soft: #1F2E26;
+      --warning: #D9A965; --warning-soft: #2E2618;
+      --danger: #D87878; --danger-soft: #2E1F1F;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-ui); background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 15px; min-height: 100vh; -webkit-font-smoothing: antialiased; transition: background-color .4s ease, color .4s ease; overflow-x: hidden; }
+    body::before, body::after { content: ''; position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; }
+    body::before { top: -280px; right: -220px; width: 640px; height: 640px; background: radial-gradient(circle, var(--accent-tint) 0%, transparent 65%); }
+    body::after { bottom: -340px; left: -240px; width: 720px; height: 720px; background: radial-gradient(circle, var(--accent-tint) 0%, transparent 70%); }
+    ::selection { background: var(--accent); color: var(--surface); }
+
+    .nav { position: sticky; top: 0; z-index: 100; background: rgba(244,237,224,.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); }
+    [data-theme="dark"] .nav { background: rgba(14,26,38,.85); }
+    .nav-inner { max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: -.015em; color: var(--ink); text-decoration: none; cursor: pointer; background: none; border: none; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--ink) 0%, var(--accent-2) 100%); display: grid; place-items: center; color: var(--surface); font-family: var(--font-display); font-weight: 700; font-style: italic; font-size: 18px; }
+    .nav-links { display: flex; gap: 2px; align-items: center; }
+    .nav-link { font-size: 13.5px; font-weight: 500; color: var(--ink-2); padding: 8px 14px; border-radius: 999px; cursor: pointer; border: none; background: transparent; transition: all .25s ease; font-family: inherit; }
+    .nav-link:hover { color: var(--ink); background: var(--accent-tint); }
+    .nav-link.active { color: var(--ink); background: var(--surface); box-shadow: var(--shadow-sm); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .theme-toggle { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; display: grid; place-items: center; transition: all .3s ease; }
+    .theme-toggle:hover { transform: rotate(20deg); color: var(--accent); border-color: var(--accent); }
+
+    main { max-width: 1280px; margin: 0 auto; padding: 36px 24px 80px; position: relative; z-index: 1; }
+    .view { display: none; animation: fadeIn .45s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .banner-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: 32px; border: 1px solid var(--line); box-shadow: var(--shadow-sm); background-color: var(--bg-3); }
+    .inline-banner-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: var(--radius); margin: 28px 0; border: 1px solid var(--line); box-shadow: var(--shadow-sm); background-color: var(--bg-3); display: block; }
+
+    .section-head { margin-bottom: 28px; }
+    .section-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+    .section-eyebrow::before { content: ''; width: 24px; height: 1.5px; background: var(--accent); }
+    .section-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 3.5vw, 40px); line-height: 1.1; letter-spacing: -.02em; color: var(--ink); margin-bottom: 12px; }
+    .section-title em { font-style: italic; font-weight: 400; color: var(--accent); }
+    .section-desc { font-size: 16px; color: var(--ink-2); max-width: 660px; line-height: 1.55; }
+
+    .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; margin-bottom: 56px; align-items: start; }
+    .hero-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; color: var(--accent); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+    .hero-eyebrow::before { content: ''; width: 24px; height: 1.5px; background: var(--accent); }
+    .hero h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(40px, 5.4vw, 64px); line-height: 1.04; letter-spacing: -.025em; margin-bottom: 22px; color: var(--ink); }
+    .hero h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+    .hero-subtitle { font-size: 18px; color: var(--ink-2); line-height: 1.55; margin-bottom: 32px; max-width: 540px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 14.5px; cursor: pointer; border: none; transition: all .25s ease; }
+    .btn svg { width: 16px; height: 16px; }
+    .btn-primary { background: var(--ink); color: var(--surface); }
+    .btn-primary:hover { background: var(--accent-2); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .btn-secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--line-strong); }
+    .btn-secondary:hover { background: var(--surface); border-color: var(--ink); }
+    .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none !important; }
+
+    .path-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 32px; }
+    .level-card { background: var(--surface); border-radius: var(--radius-lg); padding: 24px; border: 1px solid var(--line); position: relative; overflow: hidden; transition: all 0.3s ease; }
+    .level-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .level-card.locked { opacity: 0.6; filter: grayscale(0.5); pointer-events: none; }
+    .level-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .level-num { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--accent); }
+    .level-status { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--success-soft); color: var(--success); }
+    .level-card.locked .level-status { background: var(--bg-3); color: var(--muted); }
+    .level-title { font-family: var(--font-display); font-weight: 600; font-size: 19px; margin-bottom: 8px; line-height: 1.3; }
+    .level-desc { font-size: 13.5px; color: var(--ink-2); margin-bottom: 16px; line-height: 1.5; }
+    .level-meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
+    .level-meta span { display: flex; align-items: center; gap: 4px; }
+
+    .challenge-card { background: linear-gradient(135deg, var(--ink) 0%, #2A3F56 100%); color: var(--surface); border-radius: var(--radius-lg); padding: 28px; position: relative; overflow: hidden; margin-bottom: 56px; }
+    [data-theme="dark"] .challenge-card { background: linear-gradient(135deg, #1F3247 0%, #2A4361 100%); }
+    .challenge-card::before { content: ''; position: absolute; top: -80px; right: -80px; width: 240px; height: 240px; background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%); border-radius: 50%; opacity: .35; pointer-events: none; }
+    .challenge-label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--accent); margin-bottom: 10px; position: relative; }
+    .challenge-title { font-family: var(--font-display); font-size: 22px; font-weight: 600; margin-bottom: 8px; position: relative; }
+    .challenge-desc { font-size: 14.5px; opacity: .85; margin-bottom: 16px; position: relative; max-width: 80%; }
+    .challenge-btn { background: var(--accent); color: var(--surface); border: none; padding: 10px 18px; border-radius: 999px; font-weight: 600; cursor: pointer; position: relative; }
+    .challenge-btn:hover { background: var(--accent-2); }
+
+    .phases-bar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-bottom: 32px; padding: 7px; background: var(--surface); border-radius: 999px; box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
+    .phase-segment { padding: 11px 6px; text-align: center; font-size: 11px; font-weight: 600; color: var(--muted); border-radius: 999px; cursor: pointer; transition: all .25s ease; background: transparent; border: none; font-family: inherit; }
+    .phase-segment:hover { color: var(--ink); background: var(--accent-tint); }
+    .phase-segment.active { background: var(--ink); color: var(--surface); }
+    .phase-segment .num { display: block; font-family: var(--font-display); font-size: 14px; margin-bottom: 2px; opacity: .5; }
+    .phase-segment.active .num { opacity: 1; }
+    .phases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .phase-card { background: var(--surface); border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); cursor: pointer; transition: all .3s ease; position: relative; overflow: hidden; }
+    .phase-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+    .phase-card.expanded { grid-column: 1 / -1; cursor: default; }
+    .phase-card.expanded:hover { transform: none; }
+    .phase-card-num { font-family: var(--font-display); font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 8px; letter-spacing: .05em; }
+    .phase-card-title { font-family: var(--font-display); font-weight: 600; font-size: 21px; margin-bottom: 10px; color: var(--ink); line-height: 1.2; }
+    .phase-card-desc { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+    .phase-card-detail { max-height: 0; overflow: hidden; transition: max-height .45s ease, margin-top .3s ease, padding-top .3s ease; }
+    .phase-card.expanded .phase-card-detail { max-height: 2000px; margin-top: 18px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .phase-card-close { position: absolute; top: 18px; right: 18px; width: 30px; height: 30px; border-radius: 50%; background: var(--bg-3); border: none; color: var(--ink-2); cursor: pointer; display: none; place-items: center; transition: all .2s ease; z-index: 2; }
+    .phase-card.expanded .phase-card-close { display: grid; }
+    .phase-card-close:hover { background: var(--accent); color: var(--surface); }
+
+    .detail-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--accent); margin-bottom: 10px; margin-top: 18px; }
+    .detail-label:first-child { margin-top: 0; }
+    .phrase-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; background: var(--accent-tint); color: var(--accent-2); border-radius: 999px; font-size: 12.5px; font-weight: 500; }
+    [data-theme="dark"] .chip { color: var(--accent); }
+    .example-dialogue { background: var(--surface-2); border-radius: var(--radius-sm); padding: 16px; font-size: 13.5px; line-height: 1.6; margin-bottom: 16px; }
+    .dialogue-line { margin-bottom: 10px; }
+    .dialogue-line:last-child { margin-bottom: 0; }
+    .dialogue-speaker { font-weight: 700; color: var(--accent); margin-right: 8px; }
+    .micro-task { background: var(--accent-tint); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+    .micro-task strong { color: var(--ink); font-weight: 700; }
+
+    .chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .chip-tab { padding: 9px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink-2); cursor: pointer; transition: all .25s ease; font-family: inherit; }
+    .chip-tab:hover { border-color: var(--accent); color: var(--ink); }
+    .chip-tab.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+    .tone-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .tone-column { background: var(--surface); border-radius: var(--radius); padding: 22px; border: 1px solid var(--line); }
+    .tone-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .tone-label { font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+    .tone-badge { padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .tone-badge.neutral { background: var(--bg-3); color: var(--ink-2); }
+    .tone-badge.diplomatic { background: var(--warning-soft); color: var(--warning); }
+    .tone-badge.very-diplomatic { background: var(--success-soft); color: var(--success); }
+    [data-theme="dark"] .tone-badge.neutral { background: rgba(255,255,255,.08); color: var(--ink-2); }
+    .phrase-item { padding: 14px; background: var(--surface-2); border-radius: var(--radius-sm); margin-bottom: 10px; border: 1px solid transparent; transition: all .25s ease; }
+    .phrase-item:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .phrase-text { font-size: 14px; line-height: 1.5; color: var(--ink); margin-bottom: 8px; }
+    .phrase-example { font-size: 12px; color: var(--muted); font-style: italic; margin-bottom: 10px; line-height: 1.45; }
+    .phrase-actions { display: flex; gap: 6px; }
+    .icon-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; display: grid; place-items: center; transition: all .2s ease; }
+    .icon-btn:hover { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+    .icon-btn.saved { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+    .icon-btn svg { width: 14px; height: 14px; }
+
+    .sub-tabs { display: inline-flex; background: var(--surface); padding: 4px; border-radius: 999px; border: 1px solid var(--line); margin-bottom: 24px; }
+    .sub-tab { padding: 8px 16px; border-radius: 999px; border: none; background: transparent; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink-2); cursor: pointer; transition: all .25s ease; }
+    .sub-tab.active { background: var(--ink); color: var(--surface); }
+    .sub-tab-count { display: inline-block; margin-left: 6px; padding: 1px 7px; background: var(--accent-tint); color: var(--accent-2); border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .sub-tab.active .sub-tab-count { background: rgba(255,255,255,.2); color: var(--surface); }
+
+    .saved-empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+    .saved-empty-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--accent-tint); color: var(--accent); display: grid; place-items: center; margin: 0 auto 16px; }
+    .saved-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+    .saved-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; transition: all .25s ease; }
+    .saved-item:hover { border-color: var(--accent); }
+    .saved-item-tone { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; margin-bottom: 8px; }
+    .saved-item-tone.neutral { color: var(--ink-2); }
+    .saved-item-tone.diplomatic { color: var(--warning); }
+    .saved-item-tone.very-diplomatic { color: var(--success); }
+    .saved-item-text { font-size: 14px; line-height: 1.5; color: var(--ink); margin-bottom: 6px; }
+    .saved-item-cat { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+    .saved-note-input { width: 100%; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 12px; color: var(--ink); font-family: inherit; margin-bottom: 10px; resize: vertical; }
+    .saved-note-input:focus { outline: none; border-color: var(--accent); }
+    .saved-item-remove { font-size: 12px; color: var(--danger); background: none; border: none; cursor: pointer; padding: 4px 0; font-family: inherit; font-weight: 500; }
+    .saved-item-remove:hover { text-decoration: underline; }
+    .saved-actions { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+
+    .scenario-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .scenario-tab { padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; transition: all .25s ease; text-align: left; font-family: inherit; color: var(--ink); }
+    .scenario-tab:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .scenario-tab.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+    .scenario-tab-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--accent-tint); color: var(--accent); display: grid; place-items: center; margin-bottom: 10px; }
+    .scenario-tab.active .scenario-tab-icon { background: var(--accent); color: var(--surface); }
+    .scenario-tab-title { font-family: var(--font-display); font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+    .scenario-tab-desc { font-size: 12px; opacity: .7; }
+
+    .dialogue-area { display: grid; grid-template-columns: 1fr 320px; gap: 24px; }
+    .dialogue-main { background: var(--surface); border-radius: var(--radius); padding: 26px; border: 1px solid var(--line); }
+    
+    .audio-player-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 24px; flex-wrap: wrap; }
+    .audio-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 14px; cursor: pointer; border: none; transition: all .2s ease; background: var(--accent); color: var(--surface); }
+    .audio-btn:hover { background: var(--accent-2); }
+    .audio-btn.playing { background: var(--danger); }
+    .audio-btn svg { width: 16px; height: 16px; }
+    .audio-info { font-size: 13px; color: var(--ink-2); font-style: italic; }
+
+    .dialogue-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; gap: 12px; }
+    .dialogue-title { font-family: var(--font-display); font-weight: 600; font-size: 18px; }
+    .dialogue-roles { display: flex; gap: 8px; }
+    .role-tag { padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+    .role-tag.role-a { background: var(--accent-tint); color: var(--accent); }
+    .role-tag.role-b { background: var(--success-soft); color: var(--success); }
+    .dialogue-controls { display: flex; gap: 8px; align-items: center; }
+    .dialogue-progress { font-size: 12px; color: var(--muted); margin: 0 4px; min-width: 60px; text-align: center; }
+    .dialogue-turns { min-height: 280px; }
+    .dialogue-turn { display: flex; gap: 12px; margin-bottom: 14px; animation: slideUp .4s ease; }
+    .turn-avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12px; flex-shrink: 0; }
+    .turn-avatar.role-a { background: var(--accent-tint); color: var(--accent); }
+    .turn-avatar.role-b { background: var(--success-soft); color: var(--success); }
+    .turn-content { flex: 1; min-width: 0; }
+    .turn-speaker { font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .turn-text { background: var(--surface-2); padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.55; border: 1px solid var(--line); transition: all 0.3s ease; }
+    .turn-text .hl { background: var(--accent-tint); color: var(--accent-2); padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+    [data-theme="dark"] .turn-text .hl { color: var(--accent); }
+    .turn-text.speaking { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-tint); background: var(--accent-tint); }
+    .turn-tag { font-size: 10px; padding: 2px 7px;border-radius: 999px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .turn-tag.direct { background: var(--danger-soft); color: var(--danger); }
+    .turn-tag.neutral { background: var(--bg-3); color: var(--ink-2); }
+    .turn-tag.diplomatic { background: var(--warning-soft); color: var(--warning); }
+    .turn-tag.very-diplomatic { background: var(--success-soft); color: var(--success); }
+    [data-theme="dark"] .turn-tag.neutral { background: rgba(255,255,255,.08); }
+    .turn-move { font-size: 10px; padding: 2px 7px; border-radius: 999px; background: var(--accent-tint); color: var(--accent-2); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    [data-theme="dark"] .turn-move { color: var(--accent); }
+    .prosody-note { font-size: 12px; color: var(--muted); margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-style: italic; display: flex; gap: 8px; align-items: flex-start; }
+    .prosody-note svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+
+    .dialogue-side { display: flex; flex-direction: column; gap: 16px; }
+    .side-card { background: var(--surface); border-radius: var(--radius); padding: 20px; border: 1px solid var(--line); }
+    .side-card-title { font-family: var(--font-display); font-weight: 600; font-size: 15px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .side-card-title svg { color: var(--accent); width: 16px; height: 16px; }
+    .highlighted-phrases { display: flex; flex-direction: column; gap: 8px; }
+    .highlighted-phrase { padding: 10px 12px; background: var(--accent-tint); border-radius: var(--radius-sm); font-size: 12.5px; color: var(--ink); border-left: 3px solid var(--accent); line-height: 1.5; }
+    .tone-meter { display: flex; flex-direction: column; gap: 10px; }
+    .tone-meter-bar { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+    .tone-meter-label { width: 90px; font-weight: 600; color: var(--ink-2); }
+    .tone-meter-track { flex: 1; height: 8px; background: var(--bg-3); border-radius: 999px; overflow: hidden; }
+    [data-theme="dark"] .tone-meter-track { background: rgba(255,255,255,.08); }
+    .tone-meter-fill { height: 100%; border-radius: 999px; transition: width .8s ease; }
+    .tone-meter-count { font-size: 11px; color: var(--muted); min-width: 24px; text-align: right; }
+
+    .practice-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .practice-tab { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; transition: all .25s ease; text-align: left; font-family: inherit; color: var(--ink); }
+    .practice-tab:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .practice-tab.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+    .practice-tab-icon { margin-bottom: 10px; color: var(--accent); }
+    .practice-tab.active .practice-tab-icon { color: var(--accent-soft); }
+    .practice-tab-title { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+
+    .practice-card { background: var(--surface); border-radius: var(--radius); padding: 30px; border: 1px solid var(--line); min-height: 380px; }
+    .practice-question { font-family: var(--font-display); font-size: 21px; font-weight: 500; margin-bottom: 10px; line-height: 1.4; }
+    .practice-context { font-size: 13.5px; color: var(--ink-2); margin-bottom: 22px; padding: 14px 16px; background: var(--surface-2); border-radius: var(--radius-sm); border-left: 3px solid var(--accent); line-height: 1.5; }
+    .option-btn { display: block; width: 100%; text-align: left; padding: 16px 18px; background: var(--surface-2); border: 1.5px solid var(--line); border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; color: var(--ink); cursor: pointer; margin-bottom: 10px; transition: all .2s ease; line-height: 1.5; }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-tint); transform: translateX(2px); }
+    .option-btn.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+    .option-btn.incorrect { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+    .option-btn:disabled { cursor: default; }
+    .option-btn:disabled:hover { transform: none; }
+    .option-prefix { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-3); color: var(--ink-2); text-align: center; line-height: 22px; font-size: 11px; font-weight: 700; margin-right: 10px; }
+    .option-btn.correct .option-prefix { background: var(--success); color: var(--surface); }
+    .option-btn.incorrect .option-prefix { background: var(--danger); color: var(--surface); }
+    [data-theme="dark"] .option-prefix { background: rgba(255,255,255,.1); }
+
+    .feedback { margin-top: 18px; padding: 16px; border-radius: var(--radius-sm); font-size: 13.5px; display: none; animation: slideUp .3s ease; line-height: 1.55; }
+    .feedback.show { display: block; }
+    .feedback.success { background: var(--success-soft); color: var(--success); border-left: 3px solid var(--success); }
+    .feedback.warning { background: var(--warning-soft); color: var(--warning); border-left: 3px solid var(--warning); }
+    .feedback.danger { background: var(--danger-soft); color: var(--danger); border-left: 3px solid var(--danger); }
+
+    .practice-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; flex-wrap: wrap; gap: 12px; }
+    .practice-counter { font-size: 12.5px; color: var(--muted); }
+    .practice-counter strong { color: var(--ink); font-weight: 700; }
+
+    .text-input-area { width: 100%; min-height: 100px; background: var(--surface-2); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: 14px; font-family: inherit; font-size: 14px; color: var(--ink); margin-bottom: 12px; resize: vertical; transition: all .2s ease; }
+    .text-input-area:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+    .text-input-area::placeholder { color: var(--muted); }
+    .model-text { background: var(--accent-tint); border-left: 3px solid var(--accent); padding: 14px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; margin-top: 10px; display: none; }
+    .model-text.show { display: block; }
+    .model-text strong { color: var(--ink); font-weight: 700; }
+
+    .sim-scenarios { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .sim-scenario-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; cursor: pointer; transition: all .3s ease; position: relative; overflow: hidden; }
+    .sim-scenario-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+    .sim-scenario-card.active { border-color: var(--accent); background: linear-gradient(135deg, var(--surface) 0%, var(--accent-tint) 100%); }
+    .sim-scenario-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-tint); color: var(--accent); display: grid; place-items: center; margin-bottom: 14px; }
+    .sim-scenario-title { font-family: var(--font-display); font-weight: 600; font-size: 18px; margin-bottom: 8px; line-height: 1.3; }
+    .sim-scenario-desc { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; margin-bottom: 14px; }
+    .sim-scenario-meta { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+
+    .simulator-stage { background: var(--surface); border-radius: var(--radius-lg); padding: 32px; border: 1px solid var(--line); min-height: 480px; position: relative; }
+    .sim-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    .sim-context-tag { font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+    .sim-progress { display: flex; gap: 4px; margin-bottom: 24px; }
+    .sim-step-dot { flex: 1; height: 4px; background: var(--bg-3); border-radius: 999px; transition: background .4s ease; }
+    [data-theme="dark"] .sim-step-dot { background: rgba(255,255,255,.1); }
+    .sim-step-dot.active { background: var(--accent); }
+    .sim-step-dot.done { background: var(--success); }
+    .sim-context-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; margin-bottom: 10px; }
+    .sim-situation { font-family: var(--font-display); font-size: 21px; line-height: 1.45; margin-bottom: 24px; color: var(--ink); }
+    .sim-situation .quote-mark { color: var(--accent); font-style: italic; }
+    .sim-choices { display: grid; gap: 12px; }
+    .sim-choice { padding: 18px 20px; background: var(--surface-2); border: 1.5px solid var(--line); border-radius: var(--radius); cursor: pointer; transition: all .25s ease; text-align: left; font-family: inherit; }
+    .sim-choice:hover { border-color: var(--accent); transform: translateX(4px); background: var(--accent-tint); }
+    .sim-choice:disabled { cursor: default; opacity: 0.6; }
+    .sim-choice-tone { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .sim-choice-tone.direct { color: var(--danger); }
+    .sim-choice-tone.diplomatic { color: var(--warning); }
+    .sim-choice-tone.very-diplomatic { color: var(--success); }
+    .sim-choice-text { font-size: 15px; line-height: 1.5; color: var(--ink); }
+    .sim-consequence { margin-top: 20px; padding: 18px; background: var(--accent-tint); border-radius: var(--radius-sm); border-left: 3px solid var(--accent); font-size: 14px; line-height: 1.55; animation: slideUp .4s ease; }
+    .sim-consequence-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: 6px; }
+    .sim-consequence-skills { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .sim-skill-chip { padding: 3px 9px; background: var(--surface); color: var(--ink-2); border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid var(--line); }
+
+    .sim-outcome { text-align: center; padding: 30px 20px; }
+    .sim-outcome-badge { display: inline-block; padding: 9px 20px; border-radius: 999px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 18px; }
+    .sim-outcome-badge.win-win { background: var(--success-soft); color: var(--success); }
+    .sim-outcome-badge.partial { background: var(--warning-soft); color: var(--warning); }
+    .sim-outcome-badge.lost { background: var(--danger-soft); color: var(--danger); }
+    .sim-outcome-badge.followup { background: var(--accent-tint); color: var(--accent); }
+    .sim-outcome-title { font-family: var(--font-display); font-size: 28px; font-weight: 600; margin-bottom: 12px; line-height: 1.3; }
+    .sim-outcome-desc { font-size: 15px; color: var(--ink-2); max-width: 480px; margin: 0 auto 24px; line-height: 1.55; }
+    .sim-outcome-skills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 24px; }
+    .debrief-box { text-align: left; background: var(--surface-2); padding: 20px; border-radius: var(--radius); margin-top: 24px; }
+    .debrief-title { font-family: var(--font-display); font-weight: 600; font-size: 17px; margin-bottom: 16px; }
+    .debrief-question { margin-bottom: 16px; }
+    .debrief-label { font-size: 12px; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; display: block; }
+    .debrief-input { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 13px; color: var(--ink); font-family: inherit; resize: vertical; min-height: 60px; }
+    .debrief-input:focus { outline: none; border-color: var(--accent); }
+
+    .roleplay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .roleplay-card { background: var(--surface); border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); transition: all .3s ease; }
+    .roleplay-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .roleplay-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-tint); color: var(--accent); display: grid; place-items: center; margin-bottom: 14px; }
+    .roleplay-title { font-family: var(--font-display); font-weight: 600; font-size: 18px; margin-bottom: 8px; line-height: 1.3; }
+    .roleplay-scenario { font-size: 13.5px; color: var(--ink-2); margin-bottom: 16px; line-height: 1.55; }
+    .roleplay-section { margin-bottom: 14px; }
+    .roleplay-section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); margin-bottom: 8px; }
+    .roleplay-line { padding: 9px 12px; background: var(--surface-2); border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 6px; border-left: 2px solid var(--accent); line-height: 1.5; color: var(--ink); }
+    .roleplay-objectives { list-style: none; }
+    .roleplay-objectives li { padding: 4px 0 4px 22px; font-size: 13px; position: relative; color: var(--ink-2); }
+    .roleplay-objectives li::before { content: '✓'; position: absolute; left: 0; color: var(--success); font-weight: 700; }
+    .roleplay-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14px; }
+
+    .vocab-featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .vocab-featured-card { background: linear-gradient(135deg, var(--ink) 0%, #2A3F56 100%); color: var(--surface); border-radius: var(--radius-lg); padding: 28px; position: relative; overflow: hidden; }
+    [data-theme="dark"] .vocab-featured-card { background: linear-gradient(135deg, #1F3247 0%, #2A4361 100%); }
+    .vocab-featured-card::before { content: ''; position: absolute; top: -80px; right: -80px; width: 240px; height: 240px; background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%); border-radius: 50%; opacity: .3; pointer-events: none; }
+    .vocab-featured-label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--accent); margin-bottom: 10px; position: relative; }
+    .vocab-featured-title { font-family: var(--font-display); font-weight: 700; font-size: 24px; margin-bottom: 10px; position: relative; }
+    .vocab-featured-text { font-size: 14px; line-height: 1.55; opacity: .85; position: relative; }
+    .vocab-featured-text strong { color: var(--accent); font-weight: 600; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .vocab-card { background: var(--surface); border-radius: var(--radius); padding: 22px; border: 1px solid var(--line); transition: all .3s ease; }
+    .vocab-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .vocab-term { font-family: var(--font-display); font-weight: 700; font-size: 22px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+    .vocab-pron { font-size: 12px; color: var(--muted); font-family: var(--font-ui); font-weight: 400; font-style: italic; }
+    .vocab-def { font-size: 13.5px; line-height: 1.55; margin-bottom: 12px; color: var(--ink-2); }
+    .vocab-example { padding: 11px 13px; background: var(--surface-2); border-radius: var(--radius-sm); font-size: 12.5px; line-height: 1.5; font-style: italic; margin-bottom: 12px; border-left: 2px solid var(--accent); color: var(--ink); }
+    .vocab-note { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: flex-start; line-height: 1.5; }
+    .vocab-note strong { color: var(--ink-2); font-weight: 700; }
+
+    .culture-box { background: var(--accent-tint); border-left: 3px solid var(--accent); padding: 20px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-top: 24px; }
+    .culture-title { font-family: var(--font-display); font-weight: 600; font-size: 17px; margin-bottom: 12px; color: var(--accent-2); }
+    [data-theme="dark"] .culture-title { color: var(--accent); }
+    .culture-list { list-style: none; }
+    .culture-list li { font-size: 13.5px; color: var(--ink-2); margin-bottom: 8px; padding-left: 16px; position: relative; line-height: 1.5; }
+    .culture-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+    .progress-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .level-card-progress { background: linear-gradient(135deg, var(--ink) 0%, #2A3F56 100%); color: var(--surface); border-radius: var(--radius-lg); padding: 32px; position: relative; overflow: hidden; }
+    [data-theme="dark"] .level-card-progress { background: linear-gradient(135deg, #1F3247 0%, #2A4361 100%); }
+    .level-card-progress::before { content: ''; position: absolute; top: -120px; right: -100px; width: 340px; height: 340px; background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%); border-radius: 50%; opacity: .35; pointer-events: none; }
+    .level-label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--accent); margin-bottom: 10px; position: relative; }
+    .level-name { font-family: var(--font-display); font-weight: 600; font-size: 30px; margin-bottom: 8px; position: relative; line-height: 1.2; }
+    .level-sub { font-size: 13px; opacity: .7; margin-bottom: 22px; position: relative; }
+    .level-progress { margin-bottom: 14px; position: relative; }
+    .level-progress-track { height: 8px; background: rgba(255,255,255,.15); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+    .level-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #E8B898); border-radius: 999px; transition: width 1s ease; }
+    .level-progress-text { font-size: 12px; opacity: .8; }
+    .level-next { font-size: 13px; opacity: .85; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.15); margin-top: 16px; position: relative; line-height: 1.5; }
+
+    .progress-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .progress-stat-card { background: var(--surface); border-radius: var(--radius); padding: 20px; border: 1px solid var(--line); transition: all .3s ease; }
+    .progress-stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .progress-stat-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--accent-tint); color: var(--accent); display: grid; place-items: center; margin-bottom: 12px; }
+    .progress-stat-value { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1; margin-bottom: 4px; color: var(--ink); }
+    .progress-stat-label { font-size: 12px; color: var(--muted); }
+
+    .radar-card { grid-column: 1 / -1; background: var(--surface); border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+    .radar-chart-box { width: 240px; height: 240px; flex-shrink: 0; }
+    .radar-info { flex: 1; min-width: 240px; }
+    .radar-title { font-family: var(--font-display); font-weight: 600; font-size: 18px; margin-bottom: 12px; }
+    .radar-desc { font-size: 13.5px; color: var(--ink-2); margin-bottom: 16px; line-height: 1.5; }
+    .skill-list { display: flex; flex-direction: column; gap: 8px; }
+    .skill-item { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .skill-name { font-weight: 600; color: var(--ink); }
+    .skill-bar { flex: 1; max-width: 120px; height: 6px; background: var(--bg-3); border-radius: 999px; overflow: hidden; margin: 0 12px; }
+    [data-theme="dark"] .skill-bar { background: rgba(255,255,255,.08); }
+    .skill-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.8s ease; }
+    .skill-val { font-size: 12px; color: var(--muted); min-width: 24px; text-align: right; }
+
+    .recommend-card { background: var(--surface); border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .recommend-icon { width: 56px; height: 56px; border-radius: 14px; background: var(--accent-tint); color: var(--accent); display: grid; place-items: center; flex-shrink: 0; }
+    .recommend-content { flex: 1; min-width: 200px; }
+    .recommend-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .recommend-title { font-family: var(--font-display); font-weight: 600; font-size: 18px; margin-bottom: 4px; line-height: 1.3; }
+    .recommend-desc { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+
+    .activity-log { background: var(--surface); border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); grid-column: 1 / -1; }
+    .activity-log-title { font-family: var(--font-display); font-weight: 600; font-size: 17px; margin-bottom: 16px; }
+    .activity-log-list { display: flex; flex-direction: column; gap: 10px; }
+    .activity-log-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--surface-2); border-radius: var(--radius-sm); font-size: 13px; }
+    .activity-log-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
+    .activity-log-item.muted .activity-log-dot { background: var(--muted); }
+    .activity-log-text { flex: 1; color: var(--ink-2); }
+    .activity-log-time { font-size: 11px; color: var(--muted); }
+
+    .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 200; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast { padding: 12px 18px; background: var(--ink); color: var(--surface); border-radius: 999px; font-size: 13px; font-weight: 500; box-shadow: var(--shadow-lg); animation: toastIn .35s ease; display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+    .toast svg { width: 14px; height: 14px; color: var(--accent); }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .toast.out { animation: toastOut .3s ease forwards; }
+    @keyframes toastOut { to { opacity: 0; transform: translateY(12px); } }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 24px; text-align: center; font-size: 13px; color: var(--muted); position: relative; z-index: 1; }
+    footer p { margin-bottom: 6px; }
+    footer strong { color: var(--ink); font-family: var(--font-display); font-weight: 600; }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; }
+      .dialogue-area { grid-template-columns: 1fr; }
+      .tone-columns { grid-template-columns: 1fr; }
+      .progress-grid { grid-template-columns: 1fr; }
+      .path-grid { grid-template-columns: 1fr; }
+      .nav-links { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+    }
+    @media (max-width: 640px) {
+      main { padding: 24px 16px 60px; }
+      .stats-row { grid-template-columns: 1fr; gap: 6px; }
+      .stat:not(:last-child)::after { display: none; }
+      .stat { padding: 6px; border-bottom: 1px solid var(--line); }
+      .stat:last-child { border-bottom: none; }
+      .phases-bar { grid-template-columns: repeat(4, 1fr); }
+      .nav-inner { padding: 12px 16px; gap: 12px; }
+      .brand { font-size: 16px; }
+      .nav-link { padding: 6px 10px; font-size: 12.5px; white-space: nowrap; }
+      .practice-card, .simulator-stage { padding: 20px; }
+      .level-card-progress { padding: 24px; }
+      .section-title { font-size: 26px; }
+      .hero h1 { font-size: 38px; }
+      .progress-stats { grid-template-columns: 1fr; }
+      .recommend-card { flex-direction: column; align-items: flex-start; }
+      .radar-card { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <button class="brand" data-action="set-view" data-view="dashboard">
+        <span class="brand-mark">N</span>
+        <span>Negotiation English</span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <button class="nav-link active" data-action="set-view" data-view="dashboard">Dashboard</button>
+        <button class="nav-link" data-action="set-view" data-view="phrases">Phrases</button>
+        <button class="nav-link" data-action="set-view" data-view="scenarios">Scenarios</button>
+        <button class="nav-link" data-action="set-view" data-view="practice">Practice</button>
+        <button class="nav-link" data-action="set-view" data-view="simulator">Simulator</button>
+        <button class="nav-link" data-action="set-view" data-view="vocabulary">Vocabulary</button>
+        <button class="nav-link" data-action="set-view" data-view="progress">Progress</button>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" data-action="toggle-theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section class="view active" id="view-dashboard">
+      <img src="https://z-cdn-media.chatglm.cn/files/e06e05df-c13e-4a43-a406-f78600289a1e.png?auth_key=1886034439-27efe64de6d248fab0807b81da280fa4-0-6680fd7600bde8cd3d817670fb08443b" class="banner-img" alt="Woman using laptop showing Negotiation Mastery Learning Path" />
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-eyebrow">For sales, PMs, consultants & founders</div>
+          <h1>Negotiate in English with <em>quiet confidence</em>.</h1>
+          <p class="hero-subtitle">A complete practice, feedback, and transfer system. Progress through levels, master the 8 phases, run branching simulations, and track your skill profile.</p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary" data-action="set-view" data-view="simulator">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3" /></svg>
+              Start Simulation
+            </button>
+            <button class="btn btn-secondary" data-action="set-view" data-view="scenarios">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" /></svg>
+              Listen to Dialogues
+            </button>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="challenge-card">
+            <div class="challenge-label">Weekly Challenge</div>
+            <div class="challenge-title">Real-World Transfer</div>
+            <div class="challenge-desc">In your next meeting, use at least one "Could we explore..." question. Log what happened in your reflection notes.</div>
+            <button class="challenge-btn" data-action="set-view" data-view="progress">Log Reflection</button>
+          </div>
+          <div class="stats-card">
+            <div class="stats-row">
+              <div class="stat">
+                <div class="stat-value" id="statLevel">2</div>
+                <div class="stat-label">Level</div>
+                <div class="stat-extra">Professional</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value" id="statStreak">5</div>
+                <div class="stat-label">Day streak</div>
+                <div class="stat-extra">Keep going</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value" id="statPoints">1,240</div>
+                <div class="stat-label">Points</div>
+                <div class="stat-extra">+60 today</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-eyebrow">Structured Learning Path</div>
+        <h2 class="section-title">Your progression <em>trajectory</em></h2>
+        <p class="section-desc">Clear milestones tied to real outcomes. Complete dialogues, simulations, and micro-tasks to advance.</p>
+      </div>
+      <img src="https://z-cdn-media.chatglm.cn/files/1a28d722-78a3-43f9-8f25-be442a19c699.png?auth_key=1886033211-bb9986360cc3473684d8bf908a476900-0-03f601c6b7aede1d52985d1ba4a47a8a" class="banner-img" alt="Three orange cards representing learning levels" style="max-height: 180px;" />
+      <div class="path-grid">
+        <div class="level-card">
+          <div class="level-header">
+            <div class="level-num">1</div>
+            <div class="level-status">Completed</div>
+          </div>
+          <div class="level-title">Basics & Simple Talks</div>
+          <div class="level-desc">Handle simple price and deadline negotiations. Learn the 8 phases and core diplomatic language.</div>
+          <div class="level-meta">
+            <span>✓ 8 Phases</span>
+            <span>✓ 4 Dialogues</span>
+            <span>✓ 1 Simulation</span>
+          </div>
+        </div>
+        <div class="level-card">
+          <div class="level-header">
+            <div class="level-num">2</div>
+            <div class="level-status">In Progress</div>
+          </div>
+          <div class="level-title">Professional & Multi-Issue</div>
+          <div class="level-desc">Lead multi-issue negotiations involving scope, timeline, and price. Master concessions and trade-offs.</div>
+          <div class="level-meta">
+            <span>3/5 Dialogues</span>
+            <span>1/2 Simulations</span>
+          </div>
+        </div>
+        <div class="level-card locked">
+          <div class="level-header">
+            <div class="level-num">3</div>
+            <div class="level-status">Locked</div>
+          </div>
+          <div class="level-title">High-Stakes & Multi-Party</div>
+          <div class="level-desc">Run complex, high-stakes negotiations. Navigate cultural nuances, internal politics, and multi-party dynamics.</div>
+          <div class="level-meta">
+            <span>Requires Level 2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top: 56px;">
+        <div class="section-eyebrow">The arc of every negotiation</div>
+        <h2 class="section-title">Eight phases, one <em>continuous conversation</em></h2>
+        <p class="section-desc">Each phase has its own language, key moves, and micro-tasks. Click any phase to expand the details.</p>
+      </div>
+      <img src="https://z-cdn-media.chatglm.cn/files/3ecf0829-9573-4fc0-9e2f-de3a4103be37.png?auth_key=1886033211-23c566e5b1844c869ca01a5bd3386ff0-0-9fc4883526f21bbf02eb2ae441300485" class="inline-banner-img" alt="Icons representing process, cooperation, and steps" />
+      <div class="phases-bar" id="phasesBar"></div>
+      <div class="phases-grid" id="phasesGrid"></div>
+    </section>
+
+    <!-- PHRASES -->
+    <section class="view" id="view-phrases">
+      <img src="https://z-cdn-media.chatglm.cn/files/7da4564a-75b7-4b7e-b6b4-46b68a65d6be.png?auth_key=1886033605-04b6f83b53f842539c23ddb210ee15bd-0-ba82eae6e7e68e8736db5fb251cec049" class="banner-img" alt="Woman using laptop showing negotiation interface" />
+      <div class="section-head">
+        <div class="section-eyebrow">Phrase library</div>
+        <h2 class="section-title">The right words, <em>at the right tone</em>.</h2>
+        <p class="section-desc">Phrases grouped by tone — neutral for clarity, diplomatic for relationship, very diplomatic for high-stakes moments. Save your favorites and add context notes.</p>
+      </div>
+      <img src="https://z-cdn-media.chatglm.cn/files/799ac6b7-4e22-4f1f-9301-a5f433e35d1c.png?auth_key=1886033211-4fe8b32d7a5d481897676f725272fa40-0-71b4fdf87b6d5faa7adfe60467ab1155" class="inline-banner-img" alt="Person taking notes at a desk" />
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-action="set-phrases-tab" data-tab="library">Library</button>
+        <button class="sub-tab" data-action="set-phrases-tab" data-tab="saved">My phrases<span class="sub-tab-count" id="savedCount">0</span></button>
+      </div>
+
+      <div id="phrasesLibrary">
+        <div class="chips-row" id="phraseChips"></div>
+        <div class="tone-columns" id="toneColumns"></div>
+      </div>
+
+      <div id="phrasesSaved" style="display: none;">
+        <div class="saved-actions">
+          <button class="btn btn-secondary btn-sm" data-action="export-saved">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+            Export as text
+          </button>
+          <button class="btn btn-ghost btn-sm" data-action="clear-saved">Clear all</button>
+        </div>
+        <div id="savedListContainer"></div>
+      </div>
+    </section>
+
+    <!-- SCENARIOS -->
+    <section class="view" id="view-scenarios">
+      <img src="https://z-cdn-media.chatglm.cn/files/14465439-7fec-4fdd-978b-0341e7715c5d.png?auth_key=1886033211-a478b6426f5f40b6b4d4c7173011bf5f-0-1d2e90f4feafa562213dfda9ae2b37ab" class="banner-img" alt="Two people shaking hands in an office" />
+      <div class="section-head">
+        <div class="section-eyebrow">Real-world dialogues</div>
+        <h2 class="section-title">Step through <em>real negotiations</em>.</h2>
+        <p class="section-desc">Multi-turn dialogues with tone tagging, key-move callouts, and natural voice audio. Listen to the prosody to master the diplomacy.</p>
+      </div>
+
+      <div class="scenario-tabs" id="scenarioTabs"></div>
+      <div class="dialogue-area" id="dialogueArea"></div>
+
+      <div class="section-head" style="margin-top: 56px;">
+        <div class="section-eyebrow">Role-play prompts</div>
+        <h2 class="section-title">Practice with a <em>partner or coach</em>.</h2>
+        <p class="section-desc">Each card gives you a role, clear objectives, and ready-to-use lines for opening, responding, and closing.</p>
+      </div>
+      <div class="roleplay-grid" id="roleplayGrid"></div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section class="view" id="view-practice">
+      <img src="https://z-cdn-media.chatglm.cn/files/9e54688c-5336-4dc2-99d6-87f9432d7839.png?auth_key=1886033605-f0a870bea6ea47cdb3abd23aff232e5d-0-9502ed8e4c24dc907526f429c5132e77" class="banner-img" alt="Man with glasses using laptop for negotiation practice" />
+      <div class="section-head">
+        <div class="section-eyebrow">Interactive practice</div>
+        <h2 class="section-title">Train your <em>instincts</em>.</h2>
+        <p class="section-desc">Five practice modes designed around how negotiations actually unfold — choosing, completing, rephrasing, countering, and sequencing.</p>
+      </div>
+      <img src="https://z-cdn-media.chatglm.cn/files/d192b10d-3e83-45f6-b534-2525708f8b64.png?auth_key=1886033211-690589afaedf4d13bf8fb50a9e2e2c98-0-cb4421e29531f2ef36981d5be4f4a3e7" class="inline-banner-img" alt="Hand checking off a checklist" />
+      <div class="practice-tabs" id="practiceTabs"></div>
+      <div class="practice-card" id="practiceCard"></div>
+    </section>
+
+    <!-- SIMULATOR -->
+    <section class="view" id="view-simulator">
+      <img src="https://z-cdn-media.chatglm.cn/files/dcf0899d-fd26-451a-8e35-3ec74e8b028f.png?auth_key=1886033211-88960ae5461d436699a42ab3ecbb9b9c-0-e37438148dceeabaadaad8758c81a467" class="banner-img" alt="Two people looking at a laptop screen together" />
+      <div class="section-head">
+        <div class="section-eyebrow">Branching simulator</div>
+        <h2 class="section-title">Make choices. <em>Feel the consequences.</em></h2>
+        <p class="section-desc">Pick a scenario and navigate it turn by turn. Each choice shifts the relationship, the deal, and the outcome. End with a structured debrief.</p>
+      </div>
+
+      <div class="sim-scenarios" id="simScenarios"></div>
+      <div id="simStageWrap"></div>
+    </section>
+
+    <!-- VOCABULARY -->
+    <section class="view" id="view-vocabulary">
+      <img src="https://z-cdn-media.chatglm.cn/files/6710b7d6-7134-4bc6-80fe-cf6547705157.png?auth_key=1886033211-e704c2da4c234ebbba40c6ff7bc7df10-0-446f5c824ba2f22f8f14ee8c78deec11" class="banner-img" alt="Man on a laptop video call" />
+      <div class="section-head">
+        <div class="section-eyebrow">Concepts & vocabulary</div>
+        <h2 class="section-title">Speak the <em>language of the trade</em>.</h2>
+        <p class="section-desc">The terms every negotiator should know, plus cultural and pragmatic notes on how to use them.</p>
+      </div>
+      <img src="https://z-cdn-media.chatglm.cn/files/c2c3a037-8857-465e-9338-83b1c0758b3d.png?auth_key=1886033211-aed3c13e47fa47a1a703922f88a5dab9-0-a45b1e2f5ef8f2754bd3a45bd6921d31" class="inline-banner-img" alt="Person writing in a notebook" />
+      <div class="vocab-featured" id="vocabFeatured"></div>
+      <div class="vocab-grid" id="vocabGrid"></div>
+      <div class="culture-box" id="cultureBox"></div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="view" id="view-progress">
+      <img src="https://z-cdn-media.chatglm.cn/files/81160589-f7d5-4071-85fc-d6320a8b7a86.png?auth_key=1886033605-87a3810c56b441609b47eeebf8a462e6-0-cca85ab1d3ffb022204d1bafaf57f121" class="banner-img" alt="Laptop showing learning progress interface" />
+      <div class="section-head">
+        <div class="section-eyebrow">Your trajectory</div>
+        <h2 class="section-title">Progress, <em>levels & momentum</em>.</h2>
+        <p class="section-desc">Everything you do feeds your level, streak, and skill profile. Resume where you left off, or take on the next recommended activity.</p>
+      </div>
+
+      <div class="progress-grid">
+        <div class="level-card-progress">
+          <div class="level-label">Current level</div>
+          <div class="level-name" id="levelName">Professional</div>
+          <div class="level-sub" id="levelSub">Level 2 of 3 — You're handling real negotiations with steady diplomatic range.</div>
+          <div class="level-progress">
+            <div class="level-progress-track"><div class="level-progress-fill" id="levelFill" style="width: 62%;"></div></div>
+            <div class="level-progress-text" id="levelProgressText">620 / 1,000 XP to Advanced</div>
+          </div>
+          <div class="level-next" id="levelNext">Next: tone mastery under pressure, multi-issue trades, and reading your counterpart's constraints.</div>
+        </div>
+
+        <div class="progress-stats" id="progressStats"></div>
+
+        <div class="radar-card">
+          <div class="radar-chart-box">
+            <svg id="radarChart" viewBox="0 0 200 200" width="100%" height="100%"></svg>
+          </div>
+          <div class="radar-info">
+            <div class="radar-title">Skill Profile</div>
+            <p class="radar-desc">Based on your simulation performance. Focus on the weaker areas to round out your negotiation style.</p>
+            <div class="skill-list" id="skillList"></div>
+          </div>
+        </div>
+
+        <div class="recommend-card">
+          <div class="recommend-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+          </div>
+          <div class="recommend-content">
+            <div class="recommend-label">Next recommended</div>
+            <div class="recommend-title" id="recommendTitle">Run the price negotiation simulator</div>
+            <div class="recommend-desc" id="recommendDesc">You've completed most phrase categories. Time to apply them in a branching scenario with real consequences.</div>
+          </div>
+          <button class="btn btn-primary" data-action="set-view" data-view="simulator">Resume</button>
+        </div>
+
+        <div class="activity-log">
+          <div class="activity-log-title">Recent activity</div>
+          <div class="activity-log-list" id="activityLog"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Negotiation English</strong> — a self-contained practice environment for professionals.</p>
+    <p>Everything runs in your browser. Your saved phrases, progress, and preferences stay on this device.</p>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    var safeStorage = {
+      get: function (k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } },
+      set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+    };
+
+    function safeParse(str, fallback) {
+      try { return JSON.parse(str) || fallback; } catch (e) { return fallback; }
+    }
+
+    var PHASES = [
+      { n: '01', title: 'Preparation', desc: 'Before you negotiate, clarify your goals, limits, and BATNA. Preparation is 80% of the outcome.', moves: ['Define your BATNA', 'Set your walk-away point', 'Map their likely interests', 'Decide your anchor range'], tones: ['I need to know our bottom line before we start.', 'I should clarify our walk-away point before we begin.', 'Perhaps we should map out our best alternative before we proceed.'], dialogue: [{ s: 'You (prep)', t: 'If they push below $42K, we walk. Our BATNA is the vendor we already shortlisted.' }, { s: 'You (prep)', t: 'Their real constraint is probably timeline, not price — let me prepare two phasing options.' }], microTask: 'Micro-task: Write down your BATNA and walk-away point for your next real negotiation.' },
+      { n: '02', title: 'Opening & Rapport', desc: 'Set the tone. Build a human connection before discussing substance — it pays back in flexibility later.', moves: ['Thank them for their time', 'Outline objectives together', 'Acknowledge the relationship', 'Set a collaborative frame'], tones: ['Let\'s get started.', 'I appreciate you making time for this.', 'I\'m glad we could find time to sit down together before the deadline.'], dialogue: [{ s: 'You', t: 'Thanks for making time, especially with the quarter closing. I\'m hoping we can find an arrangement that genuinely works for both sides.' }, { s: 'Counterpart', t: 'Appreciate it. Same here — let\'s keep it practical.' }], microTask: 'Micro-task: Record yourself opening a negotiation, focusing on a warm, collaborative tone.' },
+      { n: '03', title: 'Exploring Interests', desc: 'Ask questions to uncover what both sides truly need. Positions are what people say they want; interests are why.', moves: ['Open questions', '"What matters most to you"', '"Walk me through your priorities"', 'Listen for the why'], tones: ['What do you need from us?', 'Could you walk me through your key priorities?', 'I\'d be interested to understand what success looks like from your perspective.'], dialogue: [{ s: 'You', t: 'Before we get into numbers, could you walk me through what success looks like from your side?' }, { s: 'Counterpart', t: 'Honestly, the deadline matters more than the price. We need this live before the board meeting.' }], microTask: 'Micro-task: Write 3 open questions you could ask to uncover a client\'s underlying interests.' },
+      { n: '04', title: 'Proposals & Counteroffers', desc: 'Make specific, anchored proposals. Invite counteroffers constructively rather than defending positions.', moves: ['Anchor with a specific number', 'Frame as options, not ultimatums', 'Use "we could" not "you must"', 'Invite their counter'], tones: ['We offer a full package at $48,000.', 'We\'d like to propose a phased approach starting at $30,000.', 'Would it be possible to consider a structure along these lines?'], dialogue: [{ s: 'You', t: 'Based on what you\'ve described, we\'d propose $48K for the full scope. How does that land?' }, { s: 'Counterpart', t: 'That\'s above where we\'d hoped to be. Is there flexibility if we adjust the timeline?' }], microTask: 'Micro-task: Reframe an ultimatum ("You must accept this") into a collaborative proposal.' },
+      { n: '05', title: 'Concessions & Trade-offs', desc: 'Give something to get something. Never concede for free — every movement is a trade.', moves: ['Trade, don\'t give', 'Conditional language', '"If you can… we could…"', 'Make concessions visible'], tones: ['Okay, we can lower the price.', 'If you can commit to a two-year term, we could reconsider the price.', 'We\'d be open to adjusting this, on the understanding that we revisit the scope.'], dialogue: [{ s: 'Counterpart', t: 'We\'d need a 15% reduction to move forward.' }, { s: 'You', t: 'I hear you. If you can commit to a 24-month term, I could move 10% on rate. That gives us both something.' }], microTask: 'Micro-task: Identify one thing you can trade in your next negotiation that is cheap for you but valuable to them.' },
+      { n: '06', title: 'Handling Objections', desc: 'Acknowledge concerns before defending your position. Objections are information, not attacks.', moves: ['Acknowledge first', 'Validate the concern', 'Address, don\'t deflect', 'Reframe as a shared problem'], tones: ['That\'s not accurate.', 'I understand your concern. Perhaps we could look at it from another angle.', 'I can see why that would be a concern. Would it help if we walked through the underlying assumptions?'], dialogue: [{ s: 'Counterpart', t: 'Your timeline is too aggressive — we can\'t deliver quality at that speed.' }, { s: 'You', t: 'That\'s a fair concern. What would a credible timeline look like from your side, and what\'s driving it?' }], microTask: 'Micro-task: Rephrase a blunt denial ("That\'s wrong") into a validating response.' },
+      { n: '07', title: 'Clarifying Terms', desc: 'Pin down scope, deliverables, and timelines explicitly. Vague terms create renegotiation later.', moves: ['Define scope precisely', 'Confirm in writing', 'Name assumptions', 'Use "to be clear"'], tones: ['What exactly is included in the price?', 'Could we clarify exactly what is in scope for phase one?', 'To avoid any misunderstandings later, would it be useful to outline the scope in detail?'], dialogue: [{ s: 'You', t: 'Just to make sure we\'re aligned: phase one includes the dashboard and core workflow, but not the reporting suite. Correct?' }, { s: 'Counterpart', t: 'Correct — reporting is phase two.' }], microTask: 'Micro-task: Draft a one-line scope clarification statement you can use in an email.' },
+      { n: '08', title: 'Closing & Follow-up', desc: 'Confirm agreement in writing and define next steps. Momentum after the handshake is fragile.', moves: ['Summarize out loud', 'Confirm in writing', 'Define next steps', 'Set a check-in date'], tones: ['We agree to the terms.', 'I think we have a deal.', 'If everyone is comfortable, I believe we have reached an understanding.'], dialogue: [{ s: 'You', t: 'So we\'re agreed: $30K for phase one, delivered by the 15th, with phase two at $20K in Q2. I\'ll send a summary today.' }, { s: 'Counterpart', t: 'Perfect. Looking forward to the signed version by Friday.' }], microTask: 'Micro-task: Write a 2-sentence follow-up email summarizing a hypothetical agreement.' }
+    ];
+
+    var PHRASES = {
+      'opening-rapport': { label: 'Opening & Rapport', phrases: { neutral: [{ text: 'Let\'s get started.', ex: 'Thanks for coming in. Let\'s get started.' }, { text: 'Thanks for meeting today.', ex: 'Thanks for meeting today on short notice.' }], diplomatic: [{ text: 'I appreciate you making time for this.', ex: 'I appreciate you making time for this, especially on short notice.' }, { text: 'Shall we begin by outlining our objectives?', ex: 'Shall we begin by outlining our objectives for today\'s discussion?' }], 'very-diplomatic': [{ text: 'I\'m glad we could find time to sit down together.', ex: 'I\'m glad we could find time to sit down together before the deadline.' }, { text: 'Perhaps we could start by understanding each other\'s priorities.', ex: 'Perhaps we could start by understanding each other\'s priorities for this project.' }] } },
+      'exploring-interests': { label: 'Exploring Needs & Interests', phrases: { neutral: [{ text: 'What do you need from us?', ex: 'What do you need from us?' }, { text: 'Tell me your requirements.', ex: 'Tell me your requirements for this project.' }], diplomatic: [{ text: 'Could you walk me through your key priorities?', ex: 'Could you walk me through your key priorities for this quarter?' }, { text: 'What would success look like from your side?', ex: 'What would success look like from your side?' }], 'very-diplomatic': [{ text: 'I\'d be interested to understand what success looks like from your perspective.', ex: 'I\'d be interested to understand what success looks like from your perspective.' }, { text: 'May I ask what\'s driving the timeline on your end?', ex: 'May I ask what\'s driving the timeline on your end?' }] } },
+      'making-proposals': { label: 'Making Proposals', phrases: { neutral: [{ text: 'We offer a full package at $48,000.', ex: 'We offer a full package at $48,000.' }], diplomatic: [{ text: 'We\'d like to propose a phased approach starting at $30,000.', ex: 'We\'d like to propose a phased approach starting at $30,000.' }], 'very-diplomatic': [{ text: 'Would it be possible to consider a structure along these lines?', ex: 'Would it be possible to consider a structure along these lines?' }] } },
+      'counteroffers': { label: 'Counteroffers', phrases: { neutral: [{ text: 'We can\'t accept that price.', ex: 'We can\'t accept that price.' }], diplomatic: [{ text: 'That\'s a bit above what we had in mind.', ex: 'That\'s a bit above what we had in mind for this quarter.' }], 'very-diplomatic': [{ text: 'That figure is slightly higher than our budget allows. Is there any flexibility?', ex: 'That figure is slightly higher than our budget allows. Is there any flexibility on the overall amount?' }] } },
+      'concessions': { label: 'Concessions', phrases: { neutral: [{ text: 'Okay, we can lower the price.', ex: 'Okay, we can lower the price.' }], diplomatic: [{ text: 'If you can commit to a two-year term, we could reconsider the price.', ex: 'If you can commit to a two-year term, we could reconsider the price.' }], 'very-diplomatic': [{ text: 'We\'d be open to adjusting this, on the understanding that we revisit the scope.', ex: 'We\'d be open to adjusting this, on the understanding that we revisit the scope in Q2.' }] } },
+      'handling-objections': { label: 'Handling Objections', phrases: { neutral: [{ text: 'That\'s not accurate.', ex: 'That\'s not accurate — our service is fine.' }], diplomatic: [{ text: 'I understand your concern. Perhaps we could look at it from another angle.', ex: 'I understand your concern. Perhaps we could look at it from another angle.' }], 'very-diplomatic': [{ text: 'I can see why that would be a concern. Would it help if we walked through the assumptions?', ex: 'I can see why that would be a concern. Would it help if we walked through the underlying assumptions?' }] } },
+      'clarifying-terms': { label: 'Clarifying Terms & Scope', phrases: { neutral: [{ text: 'What exactly is included in the price?', ex: 'What exactly is included in the price?' }], diplomatic: [{ text: 'Could we clarify exactly what is in scope for phase one?', ex: 'Could we clarify exactly what is in scope for phase one?' }], 'very-diplomatic': [{ text: 'To avoid any misunderstandings later, would it be useful to outline the scope in detail?', ex: 'To avoid any misunderstandings later, would it be useful to outline the scope in detail?' }] } },
+      'closing-agreement': { label: 'Closing the Agreement', phrases: { neutral: [{ text: 'We agree to the terms.', ex: 'We agree to the terms.' }], diplomatic: [{ text: 'I think we have a deal.', ex: 'I think we have a deal. Let me confirm the next steps.' }], 'very-diplomatic': [{ text: 'If everyone is comfortable, I believe we have reached an understanding.', ex: 'If everyone is comfortable, I believe we have reached an understanding we can all support.' }] } },
+      'follow-up': { label: 'Follow-up & Next Steps', phrases: { neutral: [{ text: 'Send me the contract when it\'s ready.', ex: 'Send me the contract when it\'s ready.' }], diplomatic: [{ text: 'I\'ll send over the summary by end of week.', ex: 'I\'ll send over the summary by end of week for your review.' }], 'very-diplomatic': [{ text: 'Would it be helpful if I drafted a short summary for your review?', ex: 'Would it be helpful if I drafted a short summary for your review by Friday?' }] } }
+    };
+
+    var DIALOGUES = {
+      'price-saas': {
+        title: '1. SaaS Pricing & Phasing', desc: 'Vendor & Startup Founder', roles: { a: 'Vendor', b: 'Founder' },
+        summary: 'A SaaS vendor negotiates an annual contract with a cash-constrained startup by phasing the rollout.',
+        turns: [
+          { speaker: 'a', text: 'Thanks for making time. Based on your team size and the modules you need, our standard package is 36,000 per year.', tone: 'neutral', move: 'Opening offer', highlight: '36,000 per year' },
+          { speaker: 'b', text: 'I appreciate the transparency. To be honest, that’s above what we budgeted. We were thinking closer to 24,000.', tone: 'diplomatic', move: 'Counter-offer', highlight: 'closer to 24,000' },
+          { speaker: 'a', text: 'I understand. The 36K reflects full access and priority support. If budget is the main constraint, perhaps we could look at phasing the rollout?', tone: 'diplomatic', move: 'Reframe', highlight: 'phasing the rollout' },
+          { speaker: 'b', text: 'Phasing could work, as long as we get the core features live in Q1.', tone: 'diplomatic', move: 'Conditional yes', highlight: 'core features live in Q1' },
+          { speaker: 'a', text: 'In that case, we could do 26,000 for year one with core modules and standard support, then 32,000 from year two when we add the advanced analytics.', tone: 'neutral', move: 'Specific proposal', highlight: '26,000 for year one' },
+          { speaker: 'b', text: 'If we commit to a two-year term, would you be open to locking in 28,000 for both years?', tone: 'diplomatic', move: 'Trade-off', highlight: 'locking in 28,000' },
+          { speaker: 'a', text: 'That’s workable if we can agree on a 24‑month contract and quarterly prepayment.', tone: 'neutral', move: 'Condition', highlight: 'quarterly prepayment' },
+          { speaker: 'b', text: 'Perfect. Let’s move forward on that basis, and you can send the updated proposal.', tone: 'neutral', move: 'Agreement', highlight: 'move forward on that basis' }
+        ],
+        insights: ['The vendor uses phasing to bridge the gap between budget and value.', 'The founder trades a longer commitment (2 years) for price protection.', 'Prepayment terms are used by the vendor to improve cash flow predictability.'],
+        prosody: 'Notice how the founder uses rising intonation on "closer to 24,000?" to invite collaboration rather than demand. The vendor softens the pivot with "perhaps we could look at...".'
+      },
+      'salary-pm': {
+        title: '2. Salary & Package', desc: 'Candidate & HR', roles: { a: 'HR', b: 'Candidate' },
+        summary: 'A mid-level product manager negotiates an offer below their target by pivoting to package elements.',
+        turns: [
+          { speaker: 'a', text: 'We’re pleased to offer you the role. The base salary would be 92,000, which is at the top of our band for this level.', tone: 'neutral', move: 'Initial offer', highlight: '92,000' },
+          { speaker: 'b', text: 'Thank you, I’m genuinely excited about the team. I was hoping we might discuss the base a little further. Based on my research, I was thinking closer to 105,000.', tone: 'diplomatic', move: 'Anchor higher', highlight: 'closer to 105,000' },
+          { speaker: 'a', text: 'I appreciate the research. The 92K reflects our current band; going higher would require re-leveling the role, which takes time.', tone: 'diplomatic', move: 'Constraint reveal', highlight: 're-leveling the role' },
+          { speaker: 'b', text: 'I understand the constraint. If the base is fixed, could we look at other elements—perhaps a signing bonus or an earlier performance review?', tone: 'very-diplomatic', move: 'Pivot the package', highlight: 'signing bonus' },
+          { speaker: 'a', text: 'A six‑month review is something I can discuss. A signing bonus up to 7,000 is within my authority. Would that help?', tone: 'diplomatic', move: 'Counter on package', highlight: 'six‑month review' },
+          { speaker: 'b', text: 'That would help. If we can include the six‑month review and the 7,000 signing bonus in the offer letter, I’m ready to accept.', tone: 'diplomatic', move: 'Conditional acceptance', highlight: 'ready to accept' },
+          { speaker: 'a', text: 'Great. I’ll add those points and send the revised offer by tomorrow.', tone: 'neutral', move: 'Close', highlight: 'revised offer by tomorrow' }
+        ],
+        insights: ['The candidate anchors 14% above the offer but remains collaborative.', 'HR reveals the real constraint (band limits) rather than just saying "no".', 'Pivoting to a signing bonus and review creates a win-win without breaking bands.'],
+        prosody: 'Listen for the pause before "perhaps a signing bonus". This gives the HR director space to process the pivot without feeling cornered.'
+      },
+      'deadline-pm': {
+        title: '3. Deadline & Scope', desc: 'PM & Stakeholder', roles: { a: 'PM', b: 'Stakeholder' },
+        summary: 'A stakeholder wants a feature live in 4 weeks; the PM negotiates scope to hit the deadline safely.',
+        turns: [
+          { speaker: 'b', text: 'We need this live in four weeks. The sales kickoff is non‑negotiable; we need it in customers’ hands by then.', tone: 'direct', move: 'Hard deadline', highlight: 'four weeks' },
+          { speaker: 'a', text: 'I understand the sales kickoff is the anchor. Four weeks for the full feature would compromise quality. Could we discuss what sales genuinely needs to see on the day?', tone: 'very-diplomatic', move: 'Acknowledge & reframe', highlight: 'genuinely needs to see' },
+          { speaker: 'b', text: 'A working demo of the new dashboard would be enough. The full reporting suite can wait.', tone: 'neutral', move: 'Concede scope', highlight: 'working demo' },
+          { speaker: 'a', text: 'That’s helpful. We can deliver a polished demo of the dashboard by week four, with the full reporting suite following three weeks later. Would that work?', tone: 'diplomatic', move: 'Counter-proposal', highlight: 'polished demo' },
+          { speaker: 'b', text: 'That works, as long as the demo is genuinely usable, not a prototype.', tone: 'neutral', move: 'Conditional agreement', highlight: 'genuinely usable' },
+          { speaker: 'a', text: 'Understood. The demo will be production‑ready for the dashboard module. I’ll send a one‑pager today clarifying what’s included.', tone: 'diplomatic', move: 'Confirm & clarify', highlight: 'production‑ready' },
+          { speaker: 'b', text: 'Perfect. Send it over and I’ll confirm by end of day.', tone: 'neutral', move: 'Close', highlight: 'confirm by end of day' }
+        ],
+        insights: ['The PM doesn’t reject the deadline; they reframe the deliverable to fit it.', 'The stakeholder reveals the real need (a demo) versus the assumed need (full launch).', 'Putting "production-ready" in writing prevents scope drift later.'],
+        prosody: 'The PM uses emphasis on "genuinely needs" to validate the stakeholder\'s urgency while steering the conversation toward scoping.'
+      },
+      'scope-freelancer': {
+        title: '4. Mid-Project Scope', desc: 'Freelancer & Client', roles: { a: 'Freelancer', b: 'Client' },
+        summary: 'Mid-project, the client asks for extra features without increasing budget; the freelancer trades time for scope.',
+        turns: [
+          { speaker: 'b', text: 'While we’re at it, could we add a newsletter signup, a blog section, and integration with our CRM? It shouldn’t be much extra work.', tone: 'direct', move: 'Scope creep', highlight: 'shouldn’t be much extra work' },
+          { speaker: 'a', text: 'I’d be happy to look at that with you. Each one touches a different part of the build. Could we walk through which are priorities for launch?', tone: 'very-diplomatic', move: 'Acknowledge & prioritize', highlight: 'priorities for launch' },
+          { speaker: 'b', text: 'The CRM integration is the most important. The blog can wait.', tone: 'neutral', move: 'Reveal priority', highlight: 'CRM integration' },
+          { speaker: 'a', text: 'Got it. The CRM integration will take about five days and would shift the launch by a week. The newsletter is roughly a day—I can include it at no extra cost. How does that sound?', tone: 'diplomatic', move: 'Trade-off proposal', highlight: 'shift the launch by a week' },
+          { speaker: 'b', text: 'A week delay is acceptable for the CRM. The newsletter at no extra cost is appreciated.', tone: 'neutral', move: 'Agreement', highlight: 'acceptable for the CRM' },
+          { speaker: 'a', text: 'In that case, I’ll send an updated statement of work today reflecting the CRM addition and the new timeline.', tone: 'diplomatic', move: 'Confirm in writing', highlight: 'updated statement of work' },
+          { speaker: 'b', text: 'Please do, and I’ll approve it this afternoon.', tone: 'neutral', move: 'Close', highlight: 'approve it this afternoon' }
+        ],
+        insights: ['The freelancer says "yes" by trading time, not giving away work for free.', 'Breaking the request into priorities reveals what the client actually values.', 'A small free concession (newsletter) builds goodwill while protecting the larger margin.'],
+        prosody: 'Notice the soft, rising tone on "Could we walk through which are priorities?" This invites collaboration rather than confrontation.'
+      },
+      'discount-proc': {
+        title: '5. Discount & Phasing', desc: 'Sales Rep & Procurement', roles: { a: 'Sales Rep', b: 'Procurement' },
+        summary: 'A procurement officer pushes for a 20% discount on a 50K proposal; the rep trades structure for discount.',
+        turns: [
+          { speaker: 'b', text: 'We like your proposal, but 50,000 is above our target. We’d need at least a 20% discount to move forward.', tone: 'direct', move: 'Anchor low', highlight: '20% discount' },
+          { speaker: 'a', text: 'I appreciate the directness on budget. Before we discuss the number, could we walk through what success looks like for you?', tone: 'very-diplomatic', move: 'Reframe', highlight: 'what success looks like' },
+          { speaker: 'b', text: 'We need the core platform live in Q1, with optional modules in Q2. Budget is tight this year.', tone: 'neutral', move: 'Reveal constraint', highlight: 'core platform live in Q1' },
+          { speaker: 'a', text: 'In that case, we could phase this: 30,000 for phase one in Q1, and 20,000 for phase two in Q2. That keeps the impact but eases the cash flow.', tone: 'diplomatic', move: 'Specific proposal', highlight: 'eases the cash flow' },
+          { speaker: 'b', text: 'If we commit to a 24‑month term, could you move closer to 40,000 for phase one?', tone: 'diplomatic', move: 'Trade-off', highlight: '24‑month term' },
+          { speaker: 'a', text: 'If you can commit to 24 months and quarterly prepayment, I can move to 43,000 for phase one.', tone: 'neutral', move: 'Conditional yes', highlight: 'quarterly prepayment' },
+          { speaker: 'b', text: 'Let’s confirm in writing: phased delivery, 30,000 now and 20,000 in Q2, with the 24‑month structure at 43,000.', tone: 'neutral', move: 'Summarize', highlight: 'confirm in writing' },
+          { speaker: 'a', text: 'Agreed. I’ll send the revised proposal reflecting that structure.', tone: 'neutral', move: 'Close', highlight: 'Agreed' }
+        ],
+        insights: ['The rep avoids debating the 20% directly and instead reframes the package.', 'Procurement reveals a hidden constraint: cash flow, not just total price.', 'Commitment (24 months) is traded for a price reduction, protecting margin.'],
+        prosody: 'Notice the calm, steady pace. The rep maintains a collaborative tone even when the procurement officer pushes hard.'
+      },
+      'partner-agency': {
+        title: '6. Partnership & Rev-Share', desc: 'Agency & Brand', roles: { a: 'Agency', b: 'Brand Manager' },
+        summary: 'A creative agency negotiates scope and revenue share with a consumer brand.',
+        turns: [
+          { speaker: 'a', text: 'We’re excited about the partnership. Our standard model is 60,000 for the first year, plus a 5% revenue share on campaigns we directly influence.', tone: 'neutral', move: 'Opening offer', highlight: '5% revenue share' },
+          { speaker: 'b', text: 'The fixed fee is workable, but 5% is higher than we usually do. We were thinking 2%.', tone: 'neutral', move: 'Counter-offer', highlight: 'thinking 2%' },
+          { speaker: 'a', text: 'I see. The 5% reflects the additional analytics and optimization work we’ll be doing. If we reduce it to 3%, would you be open to giving us access to your full campaign data?', tone: 'diplomatic', move: 'Trade-off', highlight: 'access to your full campaign data' },
+          { speaker: 'b', text: 'If you move to 3%, we can share the data and nominate an internal champion to work with you weekly.', tone: 'diplomatic', move: 'Conditional yes', highlight: 'internal champion' },
+          { speaker: 'a', text: 'That would make it viable. So: 60,000 fixed, 3% revenue share, weekly working session, and full data access.', tone: 'neutral', move: 'Summarize', highlight: '3% revenue share' },
+          { speaker: 'b', text: 'Yes, that works. Let’s draft the agreement on that basis.', tone: 'neutral', move: 'Close', highlight: 'draft the agreement' }
+        ],
+        insights: ['The agency trades a lower percentage for access to data, which improves performance.', 'The brand offers a non-monetary concession (internal champion) to ensure success.', 'Both sides avoid a race to the bottom on price by redefining the value exchange.'],
+        prosody: 'The agency uses a thoughtful, questioning tone ("would you be open to...") to invite the brand manager into a collaborative problem-solving mode.'
+      },
+      'renewal-vendor': {
+        title: '7. Contract Renewal', desc: 'Vendor & Long-term Client', roles: { a: 'Vendor', b: 'Client' },
+        summary: 'A long-term client pushes back on a planned price increase at renewal.',
+        turns: [
+          { speaker: 'a', text: 'As we approach renewal, I want to flag that our standard rate will move from 18,000 to 21,000 next year, in line with the new feature set.', tone: 'neutral', move: 'Anchor high', highlight: '21,000 next year' },
+          { speaker: 'b', text: 'We value the partnership, but 21,000 is a significant jump. We were hoping to stay around 18–19,000.', tone: 'diplomatic', move: 'Counter-offer', highlight: '18–19,000' },
+          { speaker: 'a', text: 'I understand. The increase reflects the additional modules you’re now using and the dedicated support. If we lock in a two‑year term, I can keep it at 19,000 for both years.', tone: 'diplomatic', move: 'Trade-off', highlight: 'lock in a two‑year term' },
+          { speaker: 'b', text: 'If we commit to two years, could you also include the new reporting module at no extra cost?', tone: 'diplomatic', move: 'Ask for more', highlight: 'reporting module' },
+          { speaker: 'a', text: 'I can include the reporting module if we sign by the end of this month.', tone: 'neutral', move: 'Condition', highlight: 'sign by the end of this month' },
+          { speaker: 'b', text: 'In that case, let’s proceed: two‑year term at 19,000 per year, including the reporting module.', tone: 'neutral', move: 'Agreement', highlight: 'two‑year term' },
+          { speaker: 'a', text: 'Perfect. I’ll send the renewal agreement today.', tone: 'neutral', move: 'Close', highlight: 'renewal agreement today' }
+        ],
+        insights: ['The vendor justifies the increase by anchoring to new features, not just inflation.', 'The client trades a longer commitment for price protection and bonus features.', 'A time-bound condition (end of month) creates urgency to close the deal.'],
+        prosody: 'The vendor uses a transparent, upfront tone when announcing the increase. This builds trust and prevents the client from feeling ambushed.'
+      },
+      'internal-hr': {
+        title: '8. Internal Headcount', desc: 'Department Head & HR', roles: { a: 'Dept Head', b: 'HR Director' },
+        summary: 'A department head negotiates for an additional headcount under a hiring freeze.',
+        turns: [
+          { speaker: 'a', text: 'Given the pipeline, we need one additional senior analyst this quarter. Without it, we risk missing the Q4 targets.', tone: 'direct', move: 'State need', highlight: 'risk missing the Q4 targets' },
+          { speaker: 'b', text: 'We’re under a hiring freeze, but I understand the pressure. What would happen if we delayed the hire to Q1?', tone: 'diplomatic', move: 'Explore alternatives', highlight: 'delayed the hire to Q1' },
+          { speaker: 'a', text: 'If we delay, we’d have to deprioritize two key accounts, which could impact roughly 15% of our forecast.', tone: 'neutral', move: 'Reveal impact', highlight: '15% of our forecast' },
+          { speaker: 'b', text: 'If I can secure a contractor for three months, would that bridge the gap until we can open a permanent role?', tone: 'diplomatic', move: 'Compromise', highlight: 'bridge the gap' },
+          { speaker: 'a', text: 'A three‑month contractor would work, as long as they can start within two weeks.', tone: 'neutral', move: 'Conditional yes', highlight: 'start within two weeks' },
+          { speaker: 'b', text: 'I can approve a contractor budget up to 12,000 for the quarter. If that’s acceptable, I’ll initiate the requisition today.', tone: 'neutral', move: 'Specific offer', highlight: '12,000 for the quarter' },
+          { speaker: 'a', text: 'That’s acceptable. Thank you for making it happen.', tone: 'neutral', move: 'Close', highlight: 'acceptable' }
+        ],
+        insights: ['The dept head quantifies the risk (15% forecast) rather than just asking for a favor.', 'HR proposes a creative workaround (contractor) that respects the hiring freeze.', 'Both sides find a temporary solution that addresses the immediate business need.'],
+        prosody: 'The HR director uses a calm, problem-solving tone. This de-escalates the urgency and shifts the conversation from "yes/no" to "how can we solve this?".'
+      },
+      'sla-it': {
+        title: '9. Service-Level (SLA)', desc: 'IT Provider & Enterprise Client', roles: { a: 'IT Provider', b: 'Client CIO' },
+        summary: 'An enterprise client negotiates stricter SLAs without a large price increase.',
+        turns: [
+          { speaker: 'b', text: 'We need a 99.9% uptime guarantee and a two‑hour response time for critical incidents.', tone: 'direct', move: 'Hard requirement', highlight: '99.9% uptime' },
+          { speaker: 'a', text: 'Our standard SLA is 99.5% with a four‑hour response. Moving to 99.9% and two hours would require additional infrastructure and on‑call coverage.', tone: 'neutral', move: 'Explain cost', highlight: 'additional infrastructure' },
+          { speaker: 'b', text: 'We understand there’s a cost, but this is a deal‑breaker for us.', tone: 'direct', move: 'Hold firm', highlight: 'deal‑breaker' },
+          { speaker: 'a', text: 'If we commit to 99.9% uptime and a two‑hour response, the annual fee would increase from 120,000 to 138,000.', tone: 'neutral', move: 'Price for requirement', highlight: '138,000' },
+          { speaker: 'b', text: 'If you can hold it at 130,000 and include a quarterly service review, we can sign a three‑year term.', tone: 'diplomatic', move: 'Trade term for price', highlight: 'three‑year term' },
+          { speaker: 'a', text: 'At 130,000 with a three‑year commitment and quarterly reviews, that’s workable.', tone: 'neutral', move: 'Agreement', highlight: 'workable' },
+          { speaker: 'b', text: 'Agreed. Let’s update the contract accordingly.', tone: 'neutral', move: 'Close', highlight: 'update the contract' }
+        ],
+        insights: ['The CIO uses a "deal-breaker" to signal that this isn’t a nice-to-have, it’s essential.', 'The IT provider quantifies the cost of the upgrade rather than refusing it.', 'The client trades contract length (3 years) for a discount on the premium SLA.'],
+        prosody: 'The CIO\'s tone is firm but respectful. "Deal-breaker" is delivered calmly, signaling resolve without aggression.'
+      },
+      'jv-startup': {
+        title: '10. Joint Venture Split', desc: 'Two Startups', roles: { a: 'Startup A', b: 'Startup B' },
+        summary: 'Two startups negotiate a joint go‑to‑market deal and revenue split.',
+        turns: [
+          { speaker: 'a', text: 'We propose a 60/40 revenue split in your favor, since you’ll own customer relationships and billing.', tone: 'neutral', move: 'Opening offer', highlight: '60/40 revenue split' },
+          { speaker: 'b', text: 'We appreciate that. Given our sales effort, we were thinking 70/30 in our favor.', tone: 'neutral', move: 'Counter-offer', highlight: '70/30' },
+          { speaker: 'a', text: 'At 70/30, we’d need you to commit to a minimum of 200 new customers in the first year.', tone: 'diplomatic', move: 'Condition', highlight: 'minimum of 200 new customers' },
+          { speaker: 'b', text: 'If we commit to 200 customers, could you also provide dedicated integration support and co‑branded marketing?', tone: 'diplomatic', move: 'Ask for value-add', highlight: 'co‑branded marketing' },
+          { speaker: 'a', text: 'Yes—if we hit the 200‑customer target, we’ll include dedicated integration support and a joint marketing fund of 15,000.', tone: 'neutral', move: 'Conditional yes', highlight: 'joint marketing fund' },
+          { speaker: 'b', text: 'In that case, let’s formalize: 70/30 split, 200‑customer minimum, dedicated integration support, and the 15,000 marketing fund.', tone: 'neutral', move: 'Summarize', highlight: '70/30 split' },
+          { speaker: 'a', text: 'Agreed. I’ll send the term sheet reflecting those points.', tone: 'neutral', move: 'Close', highlight: 'term sheet' }
+        ],
+        insights: ['Startup A anchors with a fair split but uses the counter-offer to secure performance metrics.', 'Startup B trades a higher revenue share for tangible marketing and integration support.', 'Tying the marketing fund to the 200-customer target protects Startup A if the JV underperforms.'],
+        prosody: 'Both founders use a collaborative, upbeat tone. This is a partnership negotiation, so warmth and enthusiasm are key to building trust.'
+      }
+    };
+
+    var ROLEPLAYS = [
+      { icon: 'briefcase', title: 'Sales rep protecting margin', scenario: 'You\'re a sales rep. The client wants a 20% discount on a $50K proposal. Protect margin while keeping the relationship.', objectives: ['Hold price above $45K', 'Trade discount for commitment or scope', 'Leave the client feeling valued'], tags: ['value-based pricing', 'phased approach', 'volume discount'], openers: ['"I appreciate the directness on budget. Before we discuss the number, could we walk through what success looks like for you?"', '"That\'s helpful to know. Let me share what\'s driving the figure on our side, and then let\'s see where there\'s room."'], responses: ['"If you can commit to a 24-month term, I can move to $47K."', '"We could phase this: $30K for phase one, $20K for phase two in Q2."'], closers: ['"Shall I send over a revised proposal reflecting the 24-month structure at $47K?"', '"Let\'s confirm in writing: phased delivery, $30K now, $20K in Q2."'] },
+      { icon: 'edit', title: 'Freelancer managing scope creep', scenario: 'You\'re a freelancer. The client wants three additional features mid-project without increasing budget.', objectives: ['Don\'t do extra work for free', 'Offer alternatives that respect their budget', 'Document any scope changes'], tags: ['change order', 'phase two', 'priority triage'], openers: ['"I\'d love to look at these with you. Could we walk through which are priorities for launch?"', '"Happy to explore adding these. Let me share what each would take."'], responses: ['"The CRM integration is roughly 5 days. That would shift launch by a week."', '"If we add all three, launch moves by two weeks. If we add just the CRM, it\'s one week."'], closers: ['"I\'ll send an updated SOW today reflecting the CRM addition and the timeline shift."', '"To confirm: phase one includes the original scope plus the newsletter."'] }
+    ];
+
+    var VOCAB = [
+      { term: 'BATNA', pron: '/ˈbæt.nə/', def: 'Best Alternative to a Negotiated Agreement. What you\'ll do if no deal is reached. Your BATNA is your walk-away power.', ex: 'Before the call, I lined up two other suppliers — that\'s my BATNA if these terms don\'t work.', note: '<strong>Use when</strong> deciding whether to accept or walk. Strengthen it before high-stakes talks.' },
+      { term: 'Leverage', def: 'The relative strength of your position — what you have that the other side wants, or what they\'d lose without you.', ex: 'We had leverage because we were the only vendor who could meet their compliance requirements.', note: '<strong>Use when</strong> framing proposals. Avoid wielding it openly — it breeds resistance.' },
+      { term: 'Concession', def: 'Something you give up, usually in exchange for something else. A negotiation tool, not a defeat.', ex: 'As a concession on timeline, we agreed to phase the delivery over two quarters.', note: '<strong>Use when</strong> trading. Never concede without asking for something in return.' },
+      { term: 'Anchor', def: 'The first number or term put on the table. Anchors pull the final agreement toward themselves.', ex: 'They anchored low at $30K; we counter-anchored at $60K and settled at $48K.', note: '<strong>Use when</strong> you have credible data. Avoid anchoring if you\'re unsure of the range.' },
+      { term: 'ZOPA', pron: '/ˈzoʊ.pə/', def: 'Zone of Possible Agreement. The overlap between what you\'ll accept and what they\'ll offer.', ex: 'Our ZOPA was $40–50K — they wanted $42K, we wanted $48K, plenty of room.', note: 'Map it before negotiating. If there\'s no ZOPA, no technique will close the gap.' }
+    ];
+
+    var PRACTICE = {
+      mcq: { label: 'Most diplomatic choice', questions: [{ context: 'A client says your price is much higher than a competitor\'s offer.', question: 'Which response keeps the relationship strongest?', options: [{ text: 'Our competitors can\'t match our quality.', correct: false, feedback: 'Too direct — it dismisses the comparison without acknowledging the concern.' }, { text: 'That\'s interesting. Could you share what they included in their proposal? We might be comparing different scopes.', correct: true, feedback: 'Excellent — you acknowledge the comparison and reframe toward scope, where value lives.' }, { text: 'We don\'t compete on price, only on value.', correct: false, feedback: 'Polished but slightly cold. It closes the conversation rather than opening it.' }] }, { context: 'A stakeholder wants the project delivered two weeks earlier than planned.', question: 'Which response is most diplomatic while protecting the timeline?', options: [{ text: 'That\'s not possible. We need the original timeline.', correct: false, feedback: 'Too blunt. Signals rigidity and shuts down exploration.' }, { text: 'Two weeks is tight. Let\'s see what we can compress if we reduce scope on phase two.', correct: true, feedback: 'Good — you signal flexibility while trading time for scope.' }, { text: 'I\'ll see what I can do, but I can\'t promise anything.', correct: false, feedback: 'Vague and non-committal. Damages trust without solving the problem.' }] }] },
+      fillgap: { label: 'Fill in the gap', exercises: [{ sentence: 'That figure is slightly higher than our budget {{0}}. Is there any {{1}} on the overall amount?', gaps: ['allows', 'flexibility'], bank: ['allows', 'reflects', 'flexibility', 'commitment', 'scope', 'revisit'], feedback: '"Slightly higher than our budget allows" softens the rejection. "Is there any flexibility" invites movement without demanding it.' }, { sentence: 'We\'d be open to {{0}} this, on the {{1}} that we revisit the scope in Q2.', gaps: ['adjusting', 'understanding'], bank: ['adjusting', 'understanding', 'commitment', 'phasing', 'provided', 'revisit'], feedback: '"Open to adjusting" signals willingness. "On the understanding that" makes the condition explicit but soft.' }] },
+      tonetrainer: { label: 'Tone trainer', rounds: [{ direct: 'That price is too high; we can\'t accept it.', options: [{ text: 'That\'s a bit above our budget; is there any flexibility?', correct: true, tone: 'very-diplomatic' }, { text: 'We need a lower price to move forward.', correct: false, tone: 'diplomatic', feedback: 'Closer, but "we need" still pressures without inviting collaboration.' }], feedback: 'The correct version softens with "a bit above" and invites movement with "any flexibility" — turning a wall into a door.' }, { direct: 'You need to deliver this by Friday or we have a problem.', options: [{ text: 'Friday would be challenging. Could we look at what\'s essential for Friday and phase the rest?', correct: true, tone: 'very-diplomatic' }, { text: 'Friday is too tight. We need more time.', correct: false, tone: 'diplomatic', feedback: 'Honest but unhelpful — no path forward offered.' }], feedback: 'The diplomatic version acknowledges the deadline, then reframes it as a scoping question — opening options without refusing.' }] },
+      counteroffer: { label: 'Counteroffer Builder', rounds: [{ context: 'Client offers $40K for a project you\'ve quoted at $55K.', offer: 'Client: "We can do $40K. That\'s our ceiling."', template: 'I appreciate the offer. $40K would mean reducing the scope to [X]. Would you like me to outline what that includes, or shall we look at a phased approach starting at $40K?', modelAnswer: 'I appreciate the offer. $40K would mean reducing the scope to the core module. Would you like me to outline what that includes, or shall we look at a phased approach starting at $40K?', feedback: 'Make sure you specify what [X] is (e.g., "the core module") so the client understands the trade-off.' }] },
+      ordering: { label: 'Order the steps', exercise: { correctOrder: ['Prepare your BATNA and walk-away point before the conversation.', 'Open by building rapport and outlining objectives.', 'Ask questions to uncover the counterpart\'s underlying interests.', 'Make a specific, anchored proposal.', 'Trade concessions — give something to get something.', 'Summarize the agreement and confirm next steps in writing.'] } }
+    };
+
+    var SIMULATOR = {
+      'price-new-client': {
+        title: 'Price negotiation with a new client', desc: 'A new client wants a 25% discount on your standard rate.', meta: '5–7 min · 4 decisions',
+        context: 'You\'re a senior consultant. A new client wants a 6-month engagement. Your standard rate is $20K/month. They\'ve asked for $15K/month.',
+        steps: [
+          { id: 'opening', context: 'Opening move', situation: 'The client says: "We love your work, but $20K is above what we budgeted. We\'d need $15K to make this work internally. Can you do that?"', choices: [
+            { tone: 'direct', text: 'Our rates are non-negotiable. We don\'t offer discounts.', consequence: 'The client feels cornered. They mention they\'ll "think about it" — usually code for exploring other vendors. Trust has eroded before the conversation really began.', next: 'probe', score: -2, skills: ['proposing'] },
+            { tone: 'diplomatic', text: 'I understand budget is a real constraint. Our rate reflects senior attention and outcomes. Could you share what\'s driving the $15K figure?', consequence: 'The client opens up about the budget cycle. You\'ve signaled flexibility without conceding, and gained valuable information.', next: 'probe', score: 2, skills: ['exploring'] },
+            { tone: 'very-diplomatic', text: 'Thank you for being upfront about the budget. Before we discuss the number, would it be useful to look at the scope together?', consequence: 'The client appreciates the collaborative framing. You\'ve reframed from price to value and opened the door to scope adjustment.', next: 'scope', score: 3, skills: ['exploring', 'opening'] }
+          ]},
+          { id: 'probe', context: 'Understanding interests', situation: 'The client reveals: "It\'s a soft cap. Our CFO signed off on $15K based on comparable engagements. Going higher would require a new approval cycle?"', choices: [
+            { tone: 'direct', text: 'Then let me send you a one-pager justifying the higher rate. Your CFO can review it.', consequence: 'You\'ve handed the conversation to the CFO without being in the room. The client feels unsupported in advocating for you internally.', next: 'closing', score: -1, skills: ['proposing'] },
+            { tone: 'diplomatic', text: 'That\'s helpful context. What would make the higher rate an easy "yes" for your CFO?', consequence: 'You\'ve recruited the client as your internal champion. They share the CFO\'s priorities — and now you know exactly what to emphasize.', next: 'closing', score: 3, skills: ['exploring'] }
+          ]},
+          { id: 'scope', context: 'Reframing scope', situation: 'The client responds: "Sure, let\'s look at scope. What might a $15K version look like versus the $20K version?"', choices: [
+            { tone: 'direct', text: 'The $15K version drops the quarterly on-site workshops. The $20K version has them.', consequence: 'You\'ve framed it as a downgrade. The client feels they\'re getting less, not different.', next: 'closing', score: 0, skills: ['proposing'] },
+            { tone: 'diplomatic', text: 'At $15K, we\'d focus on the core strategy work. At $20K, we\'d add on-site workshops and ad-hoc access. Both deliver real value.', consequence: 'You\'ve framed two credible options, both valuable. The client feels respected either way.', next: 'closing', score: 3, skills: ['proposing', 'exploring'] }
+          ]},
+          { id: 'closing', context: 'Closing', situation: 'The client is leaning toward agreement but hesitates: "Let me run the final number past my CFO before we shake on it?"', choices: [
+            { tone: 'direct', text: 'Sure, take your time. Let me know what they say.', consequence: 'You\'ve lost momentum. The CFO review becomes a black box, and the deal stalls.', next: 'end', score: -2, skills: [] },
+            { tone: 'diplomatic', text: 'Of course. To support that conversation, would it help if I sent a short summary of what we\'ve agreed, and the value to your team?', consequence: 'You\'ve armed your champion with exactly what they need to sell the deal internally. Momentum preserved, relationship strengthened.', next: 'end', score: 3, skills: ['closing'] }
+          ]}
+        ]
+      }
+    };
+
+    var state = {
+      view: 'dashboard',
+      theme: safeStorage.get('ne_theme', 'light'),
+      savedPhrases: safeParse(safeStorage.get('ne_saved', '[]'), []),
+      points: parseInt(safeStorage.get('ne_points', '1240')) || 1240,
+      streak: parseInt(safeStorage.get('ne_streak', '5')) || 5,
+      activePhraseCat: 'opening-rapport',
+      activeScenario: 'price-saas',
+      dialogueStep: 1,
+      activePractice: 'mcq',
+      practiceIdx: { mcq: 0, fillgap: 0, tonetrainer: 0, counteroffer: 0 },
+      fillgapFilled: [],
+      phrasesTab: 'library',
+      expandedPhase: null,
+      activeSim: null,
+      simStepId: null,
+      simPath: [],
+      simScore: 0,
+      simSkills: {},
+      tipIdx: 0,
+      orderCurrent: [],
+      isSpeaking: false,
+      speakingIdx: -1,
+      skills: safeParse(safeStorage.get('ne_skills', '{"opening":20,"exploring":40,"proposing":30,"objections":10,"closing":50}'), {"opening":20,"exploring":40,"proposing":30,"objections":10,"closing":50})
+    };
+
+    var voices = [];
+    function loadVoices() { if (window.speechSynthesis) { voices = window.speechSynthesis.getVoices(); } }
+    if (window.speechSynthesis) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+
+    function getVoiceForRole(role) {
+      if (!voices.length) loadVoices();
+      var enVoices = voices.filter(function (v) { return v.lang && v.lang.indexOf('en') === 0; });
+      if (enVoices.length === 0) return null;
+      var voiceA = enVoices.find(function (v) { return v.name.indexOf('Male') > -1 || v.name.indexOf('Daniel') > -1 || v.name.indexOf('Alex') > -1; });
+      var voiceB = enVoices.find(function (v) { return v.name.indexOf('Female') > -1 || v.name.indexOf('Samantha') > -1 || v.name.indexOf('Victoria') > -1 || v.name.indexOf('Zira') > -1; });
+      if (!voiceA) voiceA = enVoices[0];
+      if (!voiceB) voiceB = enVoices[1] || enVoices[0];
+      return role === 'a' ? voiceA : voiceB;
+    }
+
+    function cleanTextForTTS(text) {
+      var div = document.createElement('div');
+      div.innerHTML = text;
+      var clean = div.textContent || div.innerText || '';
+      clean = clean.replace(/&amp;/g, 'and').replace(/&nbsp;/g, ' ').replace(/—/g, ', ').replace(/-/g, ' ');
+      return clean;
+    }
+
+    function playAudio() {
+      if (!window.speechSynthesis) { showToast('Audio not supported in this browser'); return; }
+      window.speechSynthesis.cancel();
+      state.isSpeaking = true;
+      playFromIndex(state.dialogueStep - 1);
+      renderDialogue();
+    }
+
+    function playFromIndex(idx) {
+      var d = DIALOGUES[state.activeScenario];
+      if (!state.isSpeaking || idx >= d.turns.length) { stopAudio(); return; }
+      state.dialogueStep = idx + 1;
+      state.speakingIdx = idx;
+      renderDialogue();
+      var turn = d.turns[idx];
+      var utterance = new SpeechSynthesisUtterance(cleanTextForTTS(turn.text));
+      var v = getVoiceForRole(turn.speaker);
+      if (v) utterance.voice = v;
+      utterance.rate = 0.95;
+      utterance.onend = function () { if (state.isSpeaking) { playFromIndex(idx + 1); } };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopAudio() {
+      state.isSpeaking = false;
+      state.speakingIdx = -1;
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      renderDialogue();
+    }
+
+    var I = {
+      briefcase: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>',
+      edit: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>',
+      copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>',
+      bookmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>',
+      message: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>',
+      puzzle: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z" /></svg>',
+      wand: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2" /><path d="M15 16v-2" /><path d="M8 9h2" /><path d="M20 9h2" /><path d="M17.8 11.8 19 13" /><path d="M15 9h0" /><path d="M17.8 6.2 19 5" /><path d="m3 21 9-9" /><path d="M12.2 6.2 11 5" /></svg>',
+      exchange: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4" /><path d="M20 7H4" /><path d="m8 21-4-4 4-4" /><path d="M4 17h16" /></svg>',
+      list: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" /><line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" /></svg>',
+      audio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" /></svg>',
+      stop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2" ry="2" /></svg>'
+    };
+
+    function setView(view) {
+      stopAudio();
+      state.view = view;
+      var views = document.querySelectorAll('.view');
+      for (var i = 0; i < views.length; i++) views[i].classList.remove('active');
+      var el = document.getElementById('view-' + view);
+      if (el) el.classList.add('active');
+      var links = document.querySelectorAll('.nav-link');
+      for (var j = 0; j < links.length; j++) links[j].classList.toggle('active', links[j].getAttribute('data-view') === view);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeIcon').innerHTML = state.theme === 'light'
+        ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />'
+        : '<circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />';
+      safeStorage.set('ne_theme', state.theme);
+    }
+
+    function showToast(msg) {
+      var c = document.getElementById('toastContainer');
+      var t = document.createElement('div');
+      t.className = 'toast';
+      t.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>' + msg;
+      c.appendChild(t);
+      setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 300); }, 2400);
+    }
+
+    function renderPhases() {
+      var bar = document.getElementById('phasesBar');
+      var grid = document.getElementById('phasesGrid');
+      var barHtml = '';
+      var gridHtml = '';
+
+      for (var i = 0; i < PHASES.length; i++) {
+        var p = PHASES[i];
+        barHtml += '<button class="phase-segment" data-action="expand-phase" data-idx="' + i + '"><span class="num">' + p.n + '</span>' + p.title + '</button>';
+
+        var movesHtml = '';
+        for (var j = 0; j < p.moves.length; j++) movesHtml += '<span class="chip">' + p.moves[j] + '</span>';
+        
+        var tonesHtml = '<div class="detail-label" style="margin-top:18px;">Tone Variants</div><div class="example-dialogue" style="background:var(--surface-2);">' +
+          '<div class="dialogue-line"><span class="dialogue-speaker" style="color:var(--muted);">Neutral:</span>' + p.tones[0] + '</div>' +
+          '<div class="dialogue-line"><span class="dialogue-speaker" style="color:var(--warning);">Diplomatic:</span>' + p.tones[1] + '</div>' +
+          '<div class="dialogue-line"><span class="dialogue-speaker" style="color:var(--success);">Very Diplomatic:</span>' + p.tones[2] + '</div>' +
+          '</div>';
+
+        var dialogueHtml = '';
+        for (var k = 0; k < p.dialogue.length; k++) {
+          var d = p.dialogue[k];
+          dialogueHtml += '<div class="dialogue-line"><span class="dialogue-speaker">' + d.s + ':</span>' + d.t + '</div>';
+        }
+
+        gridHtml += '<div class="phase-card" id="phase-card-' + i + '" data-action="expand-phase" data-idx="' + i + '">' +
+          '<button class="phase-card-close" data-action="expand-phase" data-idx="' + i + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg></button>' +
+          '<div class="phase-card-num">PHASE ' + p.n + '</div>' +
+          '<div class="phase-card-title">' + p.title + '</div>' +
+          '<div class="phase-card-desc">' + p.desc + '</div>' +
+          '<div class="phase-card-detail">' +
+          '<div class="detail-label">Key moves</div>' +
+          '<div class="phrase-chips">' + movesHtml + '</div>' +
+          tonesHtml +
+          '<div class="detail-label">Example dialogue</div>' +
+          '<div class="example-dialogue">' + dialogueHtml + '</div>' +
+          '<div class="micro-task"><strong>' + p.microTask + '</strong></div>' +
+          '</div>' +
+          '</div>';
+      }
+      bar.innerHTML = barHtml;
+      grid.innerHTML = gridHtml;
+    }
+
+    function expandPhase(i) {
+      state.expandedPhase = state.expandedPhase === i ? null : i;
+      var cards = document.querySelectorAll('.phase-card');
+      for (var c = 0; c < cards.length; c++) cards[c].classList.toggle('expanded', c === state.expandedPhase);
+      var segs = document.querySelectorAll('.phase-segment');
+      for (var s = 0; s < segs.length; s++) segs[s].classList.toggle('active', s === state.expandedPhase);
+      if (state.expandedPhase !== null) {
+        document.getElementById('phase-card-' + i).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function renderPhrases() {
+      var chips = document.getElementById('phraseChips');
+      var chipsHtml = '';
+      for (var key in PHRASES) {
+        if (PHRASES.hasOwnProperty(key)) {
+          chipsHtml += '<button class="chip-tab' + (key === state.activePhraseCat ? ' active' : '') + '" data-action="set-phrase-cat" data-cat="' + key + '">' + PHRASES[key].label + '</button>';
+        }
+      }
+      chips.innerHTML = chipsHtml;
+
+      var cols = document.getElementById('toneColumns');
+      var catData = PHRASES[state.activePhraseCat];
+      var tones = [
+        { key: 'neutral', label: 'Neutral' },
+        { key: 'diplomatic', label: 'Diplomatic' },
+        { key: 'very-diplomatic', label: 'Very Diplomatic' }
+      ];
+      var colsHtml = '';
+
+      for (var t = 0; t < tones.length; t++) {
+        var tone = tones[t];
+        var phrases = catData.phrases[tone.key] || [];
+        var phrasesHtml = '';
+
+        for (var p = 0; p < phrases.length; p++) {
+          var ph = phrases[p];
+          var isSaved = false;
+          for (var s = 0; s < state.savedPhrases.length; s++) {
+            if (state.savedPhrases[s].text === ph.text) { isSaved = true; break; }
+          }
+          var encText = encodeURIComponent(ph.text);
+          phrasesHtml += '<div class="phrase-item">' +
+            '<div class="phrase-text">' + ph.text + '</div>' +
+            '<div class="phrase-example">e.g. ' + ph.ex + '</div>' +
+            '<div class="phrase-actions">' +
+            '<button class="icon-btn" data-action="copy-phrase" data-text="' + encText + '">' + I.copy + '</button>' +
+            '<button class="icon-btn' + (isSaved ? ' saved' : '') + '" data-action="toggle-save-phrase" data-text="' + encText + '" data-cat="' + state.activePhraseCat + '" data-tone="' + tone.key + '">' + I.bookmark + '</button>' +
+            '</div>' +
+            '</div>';
+        }
+
+        colsHtml += '<div class="tone-column">' +
+          '<div class="tone-header">' +
+          '<div class="tone-label">' + tone.label + '</div>' +
+          '<div class="tone-badge ' + tone.key + '">' + tone.key.replace('-', ' ') + '</div>' +
+          '</div>' +
+          phrasesHtml +
+          '</div>';
+      }
+      cols.innerHTML = colsHtml;
+    }
+
+    function setPhrasesTab(tab) {
+      state.phrasesTab = tab;
+      var tabs = document.querySelectorAll('.sub-tab');
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('active', tabs[i].getAttribute('data-tab') === tab);
+      document.getElementById('phrasesLibrary').style.display = tab === 'library' ? 'block' : 'none';
+      document.getElementById('phrasesSaved').style.display = tab === 'saved' ? 'block' : 'none';
+      if (tab === 'saved') renderSavedPhrases();
+    }
+
+    function copyPhrase(encText) {
+      var text = decodeURIComponent(encText);
+      navigator.clipboard.writeText(text).then(function () { showToast('Phrase copied'); });
+    }
+
+    function toggleSavePhrase(encText, cat, tone) {
+      var text = decodeURIComponent(encText);
+      var idx = -1;
+      for (var i = 0; i < state.savedPhrases.length; i++) {
+        if (state.savedPhrases[i].text === text) { idx = i; break; }
+      }
+      if (idx > -1) {
+        state.savedPhrases.splice(idx, 1);
+        showToast('Phrase removed');
+      } else {
+        state.savedPhrases.push({ text: text, cat: cat, tone: tone, note: '' });
+        showToast('Phrase saved');
+      }
+      safeStorage.set('ne_saved', JSON.stringify(state.savedPhrases));
+      document.getElementById('savedCount').textContent = state.savedPhrases.length;
+      renderPhrases();
+      if (state.phrasesTab === 'saved') renderSavedPhrases();
+    }
+
+    function updateSavedNote(encText, noteText) {
+      var text = decodeURIComponent(encText);
+      for (var i = 0; i < state.savedPhrases.length; i++) {
+        if (state.savedPhrases[i].text === text) {
+          state.savedPhrases[i].note = noteText;
+          break;
+        }
+      }
+      safeStorage.set('ne_saved', JSON.stringify(state.savedPhrases));
+    }
+
+    function renderSavedPhrases() {
+      var c = document.getElementById('savedListContainer');
+      if (state.savedPhrases.length === 0) {
+        c.innerHTML = '<div class="saved-empty"><div class="saved-empty-icon">' + I.bookmark + '</div><h3>No saved phrases yet</h3><p>Click the bookmark icon on any phrase to save it here for quick access.</p></div>';
+        return;
+      }
+      var html = '<div class="saved-list">';
+      for (var i = 0; i < state.savedPhrases.length; i++) {
+        var s = state.savedPhrases[i];
+        var encText = encodeURIComponent(s.text);
+        html += '<div class="saved-item">' +
+          '<div class="saved-item-tone ' + s.tone + '">' + s.tone.replace('-', ' ') + '</div>' +
+          '<div class="saved-item-text">' + s.text + '</div>' +
+          '<div class="saved-item-cat">' + PHRASES[s.cat].label + '</div>' +
+          '<textarea class="saved-note-input" data-action="update-note" data-text="' + encText + '" placeholder="When I\'ll use this...">' + (s.note || '') + '</textarea>' +
+          '<button class="saved-item-remove" data-action="toggle-save-phrase" data-text="' + encText + '" data-cat="' + s.cat + '" data-tone="' + s.tone + '">Remove</button>' +
+          '</div>';
+      }
+      html += '</div>';
+      c.innerHTML = html;
+    }
+
+    function exportSaved() {
+      if (state.savedPhrases.length === 0) return;
+      var text = state.savedPhrases.map(function (s) { return '[' + s.tone.toUpperCase() + '] ' + s.text + (s.note ? '\nNote: ' + s.note : ''); }).join('\n\n');
+      navigator.clipboard.writeText(text).then(function () { showToast('Exported to clipboard'); });
+    }
+
+    function clearSaved() {
+      state.savedPhrases = [];
+      safeStorage.set('ne_saved', JSON.stringify(state.savedPhrases));
+      document.getElementById('savedCount').textContent = 0;
+      renderSavedPhrases();
+      renderPhrases();
+      showToast('Saved phrases cleared');
+    }
+
+    function renderScenarios() {
+      var tabs = document.getElementById('scenarioTabs');
+      var html = '';
+      for (var key in DIALOGUES) {
+        if (DIALOGUES.hasOwnProperty(key)) {
+          var d = DIALOGUES[key];
+          html += '<button class="scenario-tab' + (key === state.activeScenario ? ' active' : '') + '" data-action="set-scenario" data-key="' + key + '">' +
+            '<div class="scenario-tab-icon">' + I.briefcase + '</div>' +
+            '<div class="scenario-tab-title">' + d.title + '</div>' +
+            '<div class="scenario-tab-desc">' + d.desc + '</div>' +
+            '</button>';
+        }
+      }
+      tabs.innerHTML = html;
+      renderDialogue();
+    }
+
+    function renderDialogue() {
+      var d = DIALOGUES[state.activeScenario];
+      var area = document.getElementById('dialogueArea');
+      var visibleTurns = d.turns.slice(0, state.dialogueStep);
+
+      var toneCounts = { direct: 0, neutral: 0, diplomatic: 0, 'very-diplomatic': 0 };
+      for (var i = 0; i < visibleTurns.length; i++) {
+        toneCounts[visibleTurns[i].tone]++;
+      }
+
+      var turnsHtml = '';
+      for (var i = 0; i < visibleTurns.length; i++) {
+        var t = visibleTurns[i];
+        var hlText = t.text.split(t.highlight).join('<span class="hl">' + t.highlight + '</span>');
+        var speakingClass = (state.isSpeaking && i === state.speakingIdx) ? ' speaking' : '';
+        turnsHtml += '<div class="dialogue-turn">' +
+          '<div class="turn-avatar role-' + t.speaker + '">' + d.roles[t.speaker][0] + '</div>' +
+          '<div class="turn-content">' +
+          '<div class="turn-speaker">' +
+          d.roles[t.speaker] +
+          '<span class="turn-tag ' + t.tone + '">' + t.tone.replace('-', ' ') + '</span>' +
+          '<span class="turn-move">' + t.move + '</span>' +
+          '</div>' +
+          '<div class="turn-text' + speakingClass + '">' + hlText + '</div>' +
+          '</div>' +
+          '</div>';
+      }
+
+      var insightsHtml = '';
+      if (state.dialogueStep === d.turns.length) {
+        var insightsListHtml = '';
+        for (var i = 0; i < d.insights.length; i++) {
+          insightsListHtml += '<li>' + d.insights[i] + '</li>';
+        }
+        insightsHtml = '<div class="dialogue-insights">' +
+          '<div class="dialogue-insights-title">Key insights</div>' +
+          '<ul>' + insightsListHtml + '</ul>' +
+          '</div>';
+        
+        if (d.prosody) {
+          insightsHtml += '<div class="prosody-note">' + I.audio + '<span><strong>Prosody Note:</strong> ' + d.prosody + '</span></div>';
+        }
+      }
+
+      var highlightedHtml = '';
+      for (var i = 0; i < visibleTurns.length; i++) {
+        if (visibleTurns[i].highlight) {
+          highlightedHtml += '<div class="highlighted-phrase">' + visibleTurns[i].highlight + '</div>';
+        }
+      }
+
+      var toneMeterHtml = '';
+      for (var key in toneCounts) {
+        if (toneCounts.hasOwnProperty(key)) {
+          var color = key === 'direct' ? 'danger' : (key === 'neutral' ? 'ink-2' : (key === 'diplomatic' ? 'warning' : 'success'));
+          toneMeterHtml += '<div class="tone-meter-bar">' +
+            '<span class="tone-meter-label">' + key.replace('-', ' ') + '</span>' +
+            '<div class="tone-meter-track"><div class="tone-meter-fill" style="width:' + (toneCounts[key] / d.turns.length) * 100 + '%;background:var(--' + color + ')"></div></div>' +
+            '<span class="tone-meter-count">' + toneCounts[key] + '</span>' +
+            '</div>';
+        }
+      }
+
+      var prevDisabled = state.dialogueStep === 1 ? 'disabled' : '';
+      var nextDisabled = state.dialogueStep === d.turns.length ? 'disabled' : '';
+      
+      var audioBtnIcon = state.isSpeaking ? I.stop : I.audio;
+      var audioBtnText = state.isSpeaking ? 'Stop Audio' : 'Play Conversation';
+      var audioBtnClass = state.isSpeaking ? 'audio-btn playing' : 'audio-btn';
+      var audioInfoText = state.isSpeaking ? 'Playing dialogue with natural voices...' : 'Listen to the full dialogue with two distinct natural voices.';
+      var audioBarHtml = '<div class="audio-player-bar">' +
+        '<button class="' + audioBtnClass + '" data-action="toggle-audio">' + audioBtnIcon + audioBtnText + '</button>' +
+        '<span class="audio-info">' + audioInfoText + '</span>' +
+        '</div>';
+
+      area.innerHTML = '<div class="dialogue-main">' +
+        audioBarHtml +
+        '<div class="dialogue-header">' +
+        '<div>' +
+        '<div class="dialogue-title">' + d.title + '</div>' +
+        '<div class="dialogue-roles">' +
+        '<span class="role-tag role-a">' + d.roles.a + '</span>' +
+        '<span class="role-tag role-b">' + d.roles.b + '</span>' +
+        '</div>' +
+        '</div>' +
+        '<div class="dialogue-controls">' +
+        '<button class="btn btn-ghost btn-sm" data-action="prev-turn" ' + prevDisabled + '>Prev</button>' +
+        '<span class="dialogue-progress">' + state.dialogueStep + ' / ' + d.turns.length + '</span>' +
+        '<button class="btn btn-primary btn-sm" data-action="next-turn" ' + nextDisabled + '>Next</button>' +
+        '</div>' +
+        '</div>' +
+        '<div class="dialogue-turns">' + turnsHtml + '</div>' +
+        insightsHtml +
+        '</div>' +
+        '<div class="dialogue-side">' +
+        '<div class="side-card">' +
+        '<div class="side-card-title">' + I.list + ' Key phrases</div>' +
+        '<div class="highlighted-phrases">' + highlightedHtml + '</div>' +
+        '</div>' +
+        '<div class="side-card">' +
+        '<div class="side-card-title">' + I.message + ' Tone meter</div>' +
+        '<div class="tone-meter">' + toneMeterHtml + '</div>' +
+        '</div>' +
+        '</div>';
+    }
+
+    function nextTurn() { if (state.dialogueStep < DIALOGUES[state.activeScenario].turns.length) { state.dialogueStep++; renderDialogue(); } }
+    function prevTurn() { if (state.dialogueStep > 1) { state.dialogueStep--; renderDialogue(); } }
+
+    function renderRoleplays() {
+      var grid = document.getElementById('roleplayGrid');
+      var html = '';
+      for (var i = 0; i < ROLEPLAYS.length; i++) {
+        var r = ROLEPLAYS[i];
+        var objHtml = '';
+        for (var j = 0; j < r.objectives.length; j++) objHtml += '<li>' + r.objectives[j] + '</li>';
+        var openersHtml = '';
+        for (var j = 0; j < r.openers.length; j++) openersHtml += '<div class="roleplay-line">' + r.openers[j] + '</div>';
+        var responsesHtml = '';
+        for (var j = 0; j < r.responses.length; j++) responsesHtml += '<div class="roleplay-line">' + r.responses[j] + '</div>';
+        var closersHtml = '';
+        for (var j = 0; j < r.closers.length; j++) closersHtml += '<div class="roleplay-line">' + r.closers[j] + '</div>';
+        var tagsHtml = '';
+        for (var j = 0; j < r.tags.length; j++) tagsHtml += '<span class="chip">' + r.tags[j] + '</span>';
+
+        html += '<div class="roleplay-card">' +
+          '<div class="roleplay-icon">' + I[r.icon] + '</div>' +
+          '<div class="roleplay-title">' + r.title + '</div>' +
+          '<div class="roleplay-scenario">' + r.scenario + '</div>' +
+          '<div class="roleplay-section"><div class="roleplay-section-label">Objectives</div><ul class="roleplay-objectives">' + objHtml + '</ul></div>' +
+          '<div class="roleplay-section"><div class="roleplay-section-label">Openers</div>' + openersHtml + '</div>' +
+          '<div class="roleplay-section"><div class="roleplay-section-label">Responses</div>' + responsesHtml + '</div>' +
+          '<div class="roleplay-section"><div class="roleplay-section-label">Closers</div>' + closersHtml + '</div>' +
+          '<div class="roleplay-tags">' + tagsHtml + '</div>' +
+          '</div>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderPractice() {
+      var tabs = document.getElementById('practiceTabs');
+      var html = '';
+      for (var key in PRACTICE) {
+        if (PRACTICE.hasOwnProperty(key)) {
+          var iconName = key === 'mcq' ? 'message' : (key === 'fillgap' ? 'puzzle' : (key === 'tonetrainer' ? 'wand' : (key === 'counteroffer' ? 'exchange' : 'list')));
+          html += '<button class="practice-tab' + (state.activePractice === key ? ' active' : '') + '" data-action="set-practice" data-key="' + key + '">' +
+            '<div class="practice-tab-icon">' + I[iconName] + '</div>' +
+            '<div class="practice-tab-title">' + PRACTICE[key].label + '</div>' +
+            '</button>';
+        }
+      }
+      tabs.innerHTML = html;
+      renderPracticeCard();
+    }
+
+    function renderPracticeCard() {
+      var card = document.getElementById('practiceCard');
+      var p = PRACTICE[state.activePractice];
+
+      if (state.activePractice === 'mcq') {
+        var q = p.questions[state.practiceIdx.mcq];
+        var optionsHtml = '';
+        for (var i = 0; i < q.options.length; i++) {
+          optionsHtml += '<button class="option-btn" data-action="check-mcq" data-idx="' + i + '"><span class="option-prefix">' + String.fromCharCode(65 + i) + '</span>' + q.options[i].text + '</button>';
+        }
+        card.innerHTML = '<div class="practice-counter">Question ' + (state.practiceIdx.mcq + 1) + ' of ' + p.questions.length + '</div>' +
+          '<h3 class="practice-question" style="margin-top:8px">' + q.question + '</h3>' +
+          '<div class="practice-context">' + q.context + '</div>' +
+          optionsHtml +
+          '<div class="feedback" id="practiceFeedback"></div>' +
+          '<div class="practice-foot">' +
+          '<button class="btn btn-ghost btn-sm" data-action="prev-mcq" ' + (state.practiceIdx.mcq === 0 ? 'disabled' : '') + '>Previous</button>' +
+          '<button class="btn btn-primary btn-sm" data-action="next-mcq" ' + (state.practiceIdx.mcq === p.questions.length - 1 ? 'disabled' : '') + '>Next</button>' +
+          '</div>';
+      }
+      if (state.activePractice === 'fillgap') {
+        var ex = p.exercises[state.practiceIdx.fillgap];
+        state.fillgapFilled = [];
+        for (var i = 0; i < ex.gaps.length; i++) state.fillgapFilled.push(null);
+        var sentence = ex.sentence;
+        for (var i = 0; i < ex.gaps.length; i++) {
+          sentence = sentence.split('{{' + i + '}}').join('<span class="gap" data-action="remove-word" data-idx="' + i + '">_____</span>');
+        }
+        var bankHtml = '';
+        for (var i = 0; i < ex.bank.length; i++) {
+          bankHtml += '<button class="word-token" data-action="fill-gap" data-idx="' + i + '">' + ex.bank[i] + '</button>';
+        }
+        card.innerHTML = '<div class="practice-counter">Exercise ' + (state.practiceIdx.fillgap + 1) + ' of ' + p.exercises.length + '</div>' +
+          '<h3 class="practice-question" style="margin-top:8px">Complete the phrase</h3>' +
+          '<div class="gap-sentence" id="gapSentence">' + sentence + '</div>' +
+          '<div class="word-bank" id="wordBank">' + bankHtml + '</div>' +
+          '<div class="feedback" id="practiceFeedback"></div>' +
+          '<div class="practice-foot">' +
+          '<button class="btn btn-ghost btn-sm" data-action="prev-fill" ' + (state.practiceIdx.fillgap === 0 ? 'disabled' : '') + '>Previous</button>' +
+          '<button class="btn btn-primary btn-sm" data-action="next-fill" ' + (state.practiceIdx.fillgap === p.exercises.length - 1 ? 'disabled' : '') + '>Next</button>' +
+          '</div>';
+      }
+      if (state.activePractice === 'tonetrainer') {
+        var r = p.rounds[state.practiceIdx.tonetrainer];
+        var optionsHtml = '';
+        for (var i = 0; i < r.options.length; i++) {
+          optionsHtml += '<button class="option-btn" data-action="check-tone" data-idx="' + i + '"><span class="option-prefix">' + String.fromCharCode(65 + i) + '</span>' + r.options[i].text + '</button>';
+        }
+        card.innerHTML = '<div class="practice-counter">Round ' + (state.practiceIdx.tonetrainer + 1) + ' of ' + p.rounds.length + '</div>' +
+          '<h3 class="practice-question" style="margin-top:8px">Choose the more diplomatic alternative</h3>' +
+          '<div class="tone-direct"><div class="tone-direct-label">Too direct</div><div class="tone-direct-text">"' + r.direct + '"</div></div>' +
+          optionsHtml +
+          '<div class="feedback" id="practiceFeedback"></div>' +
+          '<div class="practice-foot">' +
+          '<button class="btn btn-ghost btn-sm" data-action="prev-tone" ' + (state.practiceIdx.tonetrainer === 0 ? 'disabled' : '') + '>Previous</button>' +
+          '<button class="btn btn-primary btn-sm" data-action="next-tone" ' + (state.practiceIdx.tonetrainer === p.rounds.length - 1 ? 'disabled' : '') + '>Next</button>' +
+          '</div>';
+      }
+      if (state.activePractice === 'counteroffer') {
+        var r = p.rounds[state.practiceIdx.counteroffer];
+        card.innerHTML = '<div class="practice-counter">Scenario ' + (state.practiceIdx.counteroffer + 1) + ' of ' + p.rounds.length + '</div>' +
+          '<h3 class="practice-question" style="margin-top:8px">Build the counteroffer</h3>' +
+          '<div class="practice-context">' + r.context + '<br><br><strong>' + r.offer + '</strong></div>' +
+          '<div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Template:</div>' +
+          '<div style="font-size:13.5px;color:var(--ink-2);background:var(--surface-2);padding:12px;border-radius:8px;margin-bottom:16px;border:1px solid var(--line);">' + r.template + '</div>' +
+          '<textarea class="text-input-area" id="counterofferInput" placeholder="Type your adapted counteroffer here..."></textarea>' +
+          '<button class="btn btn-primary btn-sm" data-action="check-counteroffer" style="margin-bottom:10px;">Compare with model</button>' +
+          '<div class="model-text" id="counterofferModel"><strong>Model Answer:</strong> ' + r.modelAnswer + '<br><br><strong>Feedback:</strong> ' + r.feedback + '</div>' +
+          '<div class="practice-foot">' +
+          '<button class="btn btn-ghost btn-sm" data-action="prev-counter" ' + (state.practiceIdx.counteroffer === 0 ? 'disabled' : '') + '>Previous</button>' +
+          '<button class="btn btn-primary btn-sm" data-action="next-counter" ' + (state.practiceIdx.counteroffer === p.rounds.length - 1 ? 'disabled' : '') + '>Next</button>' +
+          '</div>';
+      }
+      if (state.activePractice === 'ordering') {
+        if (state.orderCurrent.length === 0) {
+          state.orderCurrent = PRACTICE.ordering.exercise.correctOrder.slice();
+          state.orderCurrent.sort(function () { return Math.random() - 0.5; });
+        }
+        var listHtml = '';
+        for (var i = 0; i < state.orderCurrent.length; i++) {
+          listHtml += '<div class="order-item" draggable="true" data-idx="' + i + '">' +
+            '<div class="order-num">' + (i + 1) + '</div>' +
+            '<div class="order-text">' + state.orderCurrent[i] + '</div>' +
+            '<div class="order-handle">⋮⋮</div>' +
+            '</div>';
+        }
+        card.innerHTML = '<h3 class="practice-question">Arrange the negotiation steps in the right order</h3>' +
+          '<div class="order-list" id="orderList">' + listHtml + '</div>' +
+          '<div class="feedback" id="practiceFeedback"></div>' +
+          '<div class="practice-foot">' +
+          '<button class="btn btn-ghost btn-sm" data-action="shuffle-order">Shuffle</button>' +
+          '<button class="btn btn-primary btn-sm" data-action="check-order">Check order</button>' +
+          '</div>';
+      }
+    }
+
+    function checkMCQ(idx) {
+      var q = PRACTICE.mcq.questions[state.practiceIdx.mcq];
+      var fb = document.getElementById('practiceFeedback');
+      var btns = document.querySelectorAll('.option-btn');
+      for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+      if (q.options[idx].correct) {
+        btns[idx].classList.add('correct');
+        fb.className = 'feedback success show';
+        fb.innerHTML = '<strong>Correct.</strong> ' + q.options[idx].feedback;
+        state.points += 20; updateStats();
+      } else {
+        btns[idx].classList.add('incorrect');
+        for (var i = 0; i < q.options.length; i++) { if (q.options[i].correct) btns[i].classList.add('correct'); }
+        fb.className = 'feedback danger show';
+        fb.innerHTML = '<strong>Not quite.</strong> ' + q.options[idx].feedback;
+      }
+    }
+    function nextMCQ() { if (state.practiceIdx.mcq < PRACTICE.mcq.questions.length - 1) { state.practiceIdx.mcq++; renderPracticeCard(); } }
+    function prevMCQ() { if (state.practiceIdx.mcq > 0) { state.practiceIdx.mcq--; renderPracticeCard(); } }
+
+    function fillGap(wordIdx) {
+      var ex = PRACTICE.fillgap.exercises[state.practiceIdx.fillgap];
+      var word = ex.bank[wordIdx];
+      var emptyIdx = -1;
+      for (var i = 0; i < state.fillgapFilled.length; i++) {
+        if (state.fillgapFilled[i] === null) { emptyIdx = i; break; }
+      }
+      if (emptyIdx === -1) return;
+      state.fillgapFilled[emptyIdx] = { word: word, wordIdx: wordIdx };
+      var gapEl = document.querySelector('.gap[data-idx="' + emptyIdx + '"]');
+      if (gapEl) {
+        gapEl.textContent = word;
+        gapEl.classList.add('filled');
+      }
+      var wordEl = document.querySelector('.word-token[data-idx="' + wordIdx + '"]');
+      if (wordEl) wordEl.classList.add('used');
+
+      var allFilled = true;
+      for (var i = 0; i < state.fillgapFilled.length; i++) {
+        if (state.fillgapFilled[i] === null) { allFilled = false; break; }
+      }
+
+      if (allFilled) {
+        setTimeout(function () {
+          var fb = document.getElementById('practiceFeedback');
+          var correct = true;
+          for (var i = 0; i < state.fillgapFilled.length; i++) {
+            if (state.fillgapFilled[i].word !== ex.gaps[i]) { correct = false; break; }
+          }
+          if (correct) {
+            for (var i = 0; i < state.fillgapFilled.length; i++) {
+              var el = document.querySelector('.gap[data-idx="' + i + '"]');
+              if (el) el.className = 'gap correct';
+            }
+            fb.className = 'feedback success show';
+            fb.innerHTML = '<strong>Perfect.</strong> ' + ex.feedback;
+            state.points += 25; updateStats();
+          } else {
+            for (var i = 0; i < state.fillgapFilled.length; i++) {
+              var el = document.querySelector('.gap[data-idx="' + i + '"]');
+              if (el) el.className = state.fillgapFilled[i].word === ex.gaps[i] ? 'gap correct' : 'gap incorrect';
+            }
+            fb.className = 'feedback warning show';
+            fb.innerHTML = '<strong>Close.</strong> ' + ex.feedback;
+          }
+        }, 200);
+      }
+    }
+    function removeWord(gapIdx) {
+      if (!state.fillgapFilled[gapIdx]) return;
+      var wordIdx = state.fillgapFilled[gapIdx].wordIdx;
+      state.fillgapFilled[gapIdx] = null;
+      var gapEl = document.querySelector('.gap[data-idx="' + gapIdx + '"]');
+      if (gapEl) {
+        gapEl.textContent = '_____';
+        gapEl.classList.remove('filled', 'correct', 'incorrect');
+      }
+      var wordEl = document.querySelector('.word-token[data-idx="' + wordIdx + '"]');
+      if (wordEl) wordEl.classList.remove('used');
+    }
+    function nextFill() { if (state.practiceIdx.fillgap < PRACTICE.fillgap.exercises.length - 1) { state.practiceIdx.fillgap++; renderPracticeCard(); } }
+    function prevFill() { if (state.practiceIdx.fillgap > 0) { state.practiceIdx.fillgap--; renderPracticeCard(); } }
+
+    function checkTone(idx) {
+      var r = PRACTICE.tonetrainer.rounds[state.practiceIdx.tonetrainer];
+      var fb = document.getElementById('practiceFeedback');
+      var btns = document.querySelectorAll('.option-btn');
+      for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+      if (r.options[idx].correct) {
+        btns[idx].classList.add('correct');
+        fb.className = 'feedback success show';
+        fb.innerHTML = '<strong>Excellent choice.</strong> ' + r.feedback;
+        state.points += 25; updateStats();
+      } else {
+        btns[idx].classList.add('incorrect');
+        for (var i = 0; i < r.options.length; i++) { if (r.options[i].correct) btns[i].classList.add('correct'); }
+        fb.className = 'feedback warning show';
+        fb.innerHTML = '<strong>Try again.</strong> ' + r.options[idx].feedback;
+      }
+    }
+    function nextTone() { if (state.practiceIdx.tonetrainer < PRACTICE.tonetrainer.rounds.length - 1) { state.practiceIdx.tonetrainer++; renderPracticeCard(); } }
+    function prevTone() { if (state.practiceIdx.tonetrainer > 0) { state.practiceIdx.tonetrainer--; renderPracticeCard(); } }
+
+    function checkCounteroffer() {
+      var modelEl = document.getElementById('counterofferModel');
+      modelEl.classList.add('show');
+      state.points += 30; updateStats();
+    }
+    function nextCounter() { if (state.practiceIdx.counteroffer < PRACTICE.counteroffer.rounds.length - 1) { state.practiceIdx.counteroffer++; renderPracticeCard(); } }
+    function prevCounter() { if (state.practiceIdx.counteroffer > 0) { state.practiceIdx.counteroffer--; renderPracticeCard(); } }
+
+    function shuffleOrder() {
+      state.orderCurrent = PRACTICE.ordering.exercise.correctOrder.slice();
+      state.orderCurrent.sort(function () { return Math.random() - 0.5; });
+      renderPracticeCard();
+    }
+    function checkOrder() {
+      var fb = document.getElementById('practiceFeedback');
+      var correct = true;
+      for (var i = 0; i < state.orderCurrent.length; i++) {
+        if (state.orderCurrent[i] !== PRACTICE.ordering.exercise.correctOrder[i]) { correct = false; break; }
+      }
+      if (correct) {
+        fb.className = 'feedback success show';
+        fb.innerHTML = '<strong>Perfect sequence.</strong> That\'s the ideal arc of a win-win negotiation.';
+        state.points += 40; updateStats();
+      } else {
+        fb.className = 'feedback warning show';
+        fb.innerHTML = '<strong>Not quite.</strong> Remember: Prepare → Rapport → Explore → Propose → Trade → Close.';
+      }
+    }
+
+    function renderSimulator() {
+      var grid = document.getElementById('simScenarios');
+      var html = '';
+      for (var key in SIMULATOR) {
+        if (SIMULATOR.hasOwnProperty(key)) {
+          html += '<div class="sim-scenario-card' + (state.activeSim === key ? ' active' : '') + '" data-action="start-sim" data-key="' + key + '">' +
+            '<div class="sim-scenario-icon">' + I.briefcase + '</div>' +
+            '<div class="sim-scenario-title">' + SIMULATOR[key].title + '</div>' +
+            '<div class="sim-scenario-desc">' + SIMULATOR[key].desc + '</div>' +
+            '<div class="sim-scenario-meta">' + SIMULATOR[key].meta + '</div>' +
+            '</div>';
+        }
+      }
+      grid.innerHTML = html;
+      if (state.activeSim) { renderSimStep(); } else { document.getElementById('simStageWrap').innerHTML = ''; }
+    }
+
+    function startSim(key) {
+      state.activeSim = key;
+      state.simStepId = 'opening';
+      state.simPath = [];
+      state.simScore = 0;
+      state.simSkills = {};
+      renderSimulator();
+    }
+
+    function renderSimStep() {
+      var sim = SIMULATOR[state.activeSim];
+      var step = null;
+      var stepIdx = 0;
+      for (var i = 0; i < sim.steps.length; i++) {
+        if (sim.steps[i].id === state.simStepId) { step = sim.steps[i]; stepIdx = i; break; }
+      }
+      var wrap = document.getElementById('simStageWrap');
+
+      if (state.simStepId === 'end') {
+        var outcome = state.simScore >= 8 ? 'win-win' : (state.simScore >= 4 ? 'partial' : (state.simScore >= 0 ? 'followup' : 'lost'));
+        var title = outcome === 'win-win' ? 'Deal closed, relationship strengthened' : (outcome === 'partial' ? 'Agreement reached with compromises' : (outcome === 'followup' ? 'Deal postponed, trust maintained' : 'Deal lost'));
+        var desc = outcome === 'win-win' ? 'You navigated the conversation with empathy and strategic framing. The client feels heard, and you protected your value.' : (outcome === 'partial' ? 'You reached an agreement, though some value was left on the table. A solid outcome with room to grow.' : (outcome === 'followup' ? 'No deal today, but the relationship is intact. The door is open for future conversations.' : 'The client walked away. A learning opportunity — review your choices and try a different path.'));
+
+        var skillsHtml = '';
+        for (var s in state.simSkills) {
+          if (state.simSkills.hasOwnProperty(s)) {
+            skillsHtml += '<span class="sim-skill-chip">' + s.replace(/-/g, ' ') + '</span>';
+            state.skills[s] = Math.min(100, (state.skills[s] || 0) + state.simSkills[s] * 10);
+          }
+        }
+        safeStorage.set('ne_skills', JSON.stringify(state.skills));
+        renderProgress();
+
+        wrap.innerHTML = '<div class="simulator-stage">' +
+          '<div class="sim-outcome">' +
+          '<div class="sim-outcome-badge ' + outcome + '">' + outcome.replace('-', ' ') + '</div>' +
+          '<h3 class="sim-outcome-title">' + title + '</h3>' +
+          '<p class="sim-outcome-desc">' + desc + '</p>' +
+          '<div class="sim-outcome-skills">' + skillsHtml + '</div>' +
+          '<div class="debrief-box">' +
+            '<div class="debrief-title">Debrief & Reflection</div>' +
+            '<div class="debrief-question"><label class="debrief-label">Relationship Score (0-100)</label><input type="number" class="debrief-input" min="0" max="100" value="' + Math.max(0, 50 + state.simScore * 5) + '"></div>' +
+            '<div class="debrief-question"><label class="debrief-label">Deal Score (0-100)</label><input type="number" class="debrief-input" min="0" max="100" value="' + Math.max(0, 50 + state.simScore * 5) + '"></div>' +
+            '<div class="debrief-question"><label class="debrief-label">Which phase felt hardest?</label><textarea class="debrief-input" placeholder="e.g., Handling the objection about budget..."></textarea></div>' +
+            '<div class="debrief-question"><label class="debrief-label">Which phrase did you use that worked well?</label><textarea class="debrief-input" placeholder="e.g., Reframing it as a scope issue..."></textarea></div>' +
+          '</div>' +
+          '<button class="btn btn-primary" style="margin-top:20px;" data-action="start-sim" data-key="' + state.activeSim + '">Try a different path</button>' +
+          '</div>' +
+          '</div>';
+        state.points += Math.max(0, state.simScore * 15);
+        updateStats();
+        return;
+      }
+
+      var progressHtml = '';
+      for (var i = 0; i < sim.steps.length; i++) {
+        var cls = i === stepIdx ? 'active' : (i < stepIdx ? 'done' : '');
+        progressHtml += '<div class="sim-step-dot ' + cls + '"></div>';
+      }
+
+      var choicesHtml = '';
+      for (var i = 0; i < step.choices.length; i++) {
+        var c = step.choices[i];
+        choicesHtml += '<button class="sim-choice" data-action="choose-sim" data-idx="' + i + '">' +
+          '<div class="sim-choice-tone ' + c.tone + '">' + c.tone.replace('-', ' ') + '</div>' +
+          '<div class="sim-choice-text">' + c.text + '</div>' +
+          '</button>';
+      }
+
+      wrap.innerHTML = '<div class="simulator-stage">' +
+        '<div class="sim-header"><span class="sim-context-tag">' + sim.title + '</span></div>' +
+        '<div class="sim-progress">' + progressHtml + '</div>' +
+        '<div class="sim-context-label">' + step.context + '</div>' +
+        '<div class="sim-situation"><span class="quote-mark">"</span>' + step.situation + '<span class="quote-mark">"</span></div>' +
+        '<div class="sim-choices" id="simChoices">' + choicesHtml + '</div>' +
+        '<div id="simConsequenceWrap"></div>' +
+        '</div>';
+    }
+
+    function chooseSimOption(idx) {
+      var sim = SIMULATOR[state.activeSim];
+      var step = null;
+      for (var i = 0; i < sim.steps.length; i++) {
+        if (sim.steps[i].id === state.simStepId) { step = sim.steps[i]; break; }
+      }
+      var choice = step.choices[idx];
+      state.simPath.push({ step: state.simStepId, choice: idx });
+      state.simScore += choice.score;
+      for (var i = 0; i < choice.skills.length; i++) {
+        var s = choice.skills[i];
+        state.simSkills[s] = (state.simSkills[s] || 0) + 1;
+      }
+
+      var btns = document.querySelectorAll('.sim-choice');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].disabled = true;
+        if (i === idx) btns[i].style.borderColor = 'var(--accent)';
+      }
+
+      var wrap = document.getElementById('simConsequenceWrap');
+      var skillsHtml = '';
+      for (var i = 0; i < choice.skills.length; i++) {
+        skillsHtml += '<span class="sim-skill-chip">+ ' + choice.skills[i].replace(/-/g, ' ') + '</span>';
+      }
+
+      wrap.innerHTML = '<div class="sim-consequence">' +
+        '<div class="sim-consequence-label">Consequence</div>' +
+        '<p>' + choice.consequence + '</p>' +
+        '<div class="sim-consequence-skills">' + skillsHtml + '</div>' +
+        '</div>' +
+        '<button class="btn btn-primary" style="margin-top:16px" data-action="next-sim" data-next="' + choice.next + '">Continue</button>';
+
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function nextSimStep(nextId) { state.simStepId = nextId; renderSimStep(); }
+
+    function renderVocab() {
+      document.getElementById('vocabFeatured').innerHTML =
+        '<div class="vocab-featured-card">' +
+        '<div class="vocab-featured-label">Core concept</div>' +
+        '<div class="vocab-featured-title">BATNA explained simply</div>' +
+        '<div class="vocab-featured-text">Your <strong>BATNA</strong> is what you\'ll do if no deal is reached. It\'s your walk-away power. If your BATNA is strong (you have other options), you can negotiate harder. If it\'s weak, you must be more accommodating.</div>' +
+        '</div>' +
+        '<div class="vocab-featured-card">' +
+        '<div class="vocab-featured-label">Core concept</div>' +
+        '<div class="vocab-featured-title">Win-win vs Win-lose</div>' +
+        '<div class="vocab-featured-text"><strong>Win-win</strong> expands the pie: both sides gain something they value (e.g., trading a longer contract for a lower price). <strong>Win-lose</strong> simply divides it: one side\'s gain is the other\'s loss.</div>' +
+        '</div>';
+
+      var html = '';
+      for (var i = 0; i < VOCAB.length; i++) {
+        var v = VOCAB[i];
+        html += '<div class="vocab-card">' +
+          '<div class="vocab-term">' + v.term + (v.pron ? ' <span class="vocab-pron">' + v.pron + '</span>' : '') + '</div>' +
+          '<div class="vocab-def">' + v.def + '</div>' +
+          '<div class="vocab-example">"' + v.ex + '"</div>' +
+          '<div class="vocab-note">' + v.note + '</div>' +
+          '</div>';
+      }
+      document.getElementById('vocabGrid').innerHTML = html;
+
+      document.getElementById('cultureBox').innerHTML = 
+        '<div class="culture-title">Cultural & Pragmatic Notes</div>' +
+        '<ul class="culture-list">' +
+          '<li>In many US/UK contexts, indirect language ("Could we explore...") is seen as polite, not weak.</li>' +
+          '<li>When saying no, pair it with an alternative: "That\'s difficult. What if we..."</li>' +
+          '<li>Summarizing out loud is a strong move: "So we\'re agreed on X and Y, correct?"</li>' +
+        '</ul>';
+    }
+
+    function drawRadarChart() {
+      var svg = document.getElementById('radarChart');
+      if (!svg) return;
+      var cx = 100, cy = 100;
+      var angles = [-90, -18, 54, 126, 198];
+      var labels = ['Opening', 'Exploring', 'Proposing', 'Objections', 'Closing'];
+      var values = [
+        state.skills.opening || 0,
+        state.skills.exploring || 0,
+        state.skills.proposing || 0,
+        state.skills.objections || 0,
+        state.skills.closing || 0
+      ];
+      
+      var maxVal = 100;
+      var radius = 70;
+      var gridLevels = 4;
+      
+      var html = '';
+      
+      for (var g = 1; g <= gridLevels; g++) {
+        var r = (radius / gridLevels) * g;
+        var pts = '';
+        for (var i = 0; i < angles.length; i++) {
+          var rad = angles[i] * Math.PI / 180;
+          pts += (cx + r * Math.cos(rad)) + ',' + (cy + r * Math.sin(rad)) + ' ';
+        }
+        html += '<polygon points="' + pts + '" fill="none" stroke="var(--line)" stroke-width="1" />';
+      }
+      
+      for (var i = 0; i < angles.length; i++) {
+        var rad = angles[i] * Math.PI / 180;
+        html += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + radius * Math.cos(rad)) + '" y2="' + (cy + radius * Math.sin(rad)) + '" stroke="var(--line)" stroke-width="1" />';
+      }
+      
+      var dataPts = '';
+      for (var i = 0; i < angles.length; i++) {
+        var rad = angles[i] * Math.PI / 180;
+        var val = (values[i] / maxVal) * radius;
+        dataPts += (cx + val * Math.cos(rad)) + ',' + (cy + val * Math.sin(rad)) + ' ';
+      }
+      html += '<polygon points="' + dataPts + '" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="2" />';
+      
+      for (var i = 0; i < angles.length; i++) {
+        var rad = angles[i] * Math.PI / 180;
+        var val = (values[i] / maxVal) * radius;
+        html += '<circle cx="' + (cx + val * Math.cos(rad)) + '" cy="' + (cy + val * Math.sin(rad)) + '" r="3" fill="var(--accent)" />';
+      }
+      
+      for (var i = 0; i < angles.length; i++) {
+        var rad = angles[i] * Math.PI / 180;
+        var lr = radius + 15;
+        var x = cx + lr * Math.cos(rad);
+        var y = cy + lr * Math.sin(rad);
+        var anchor = 'middle';
+        if (x > cx + 10) anchor = 'start';
+        if (x < cx - 10) anchor = 'end';
+        
+        html += '<text x="' + x + '" y="' + y + '" font-size="10" font-family="var(--font-ui)" fill="var(--muted)" text-anchor="' + anchor + '" dominant-baseline="middle">' + labels[i] + '</text>';
+      }
+      
+      svg.innerHTML = html;
+      
+      var listHtml = '';
+      for (var i = 0; i < labels.length; i++) {
+        listHtml += '<div class="skill-item"><span class="skill-name">' + labels[i] + '</span>' +
+                    '<div class="skill-bar"><div class="skill-fill" style="width:' + values[i] + '%;"></div></div>' +
+                    '<span class="skill-val">' + values[i] + '</span></div>';
+      }
+      document.getElementById('skillList').innerHTML = listHtml;
+    }
+
+    function updateStats() {
+      safeStorage.set('ne_points', state.points);
+      document.getElementById('statPoints').textContent = state.points.toLocaleString();
+      var level = 1, levelName = 'Basics', nextName = 'Professional', xpForNext = 1000, xpCurrent = state.points;
+      if (state.points >= 1000) { level = 2; levelName = 'Professional'; nextName = 'Advanced'; xpForNext = 2000; }
+      if (state.points >= 2000) { level = 3; levelName = 'Advanced'; nextName = 'Master'; xpForNext = 3000; }
+      document.getElementById('statLevel').textContent = level;
+      
+      var levelNameEl = document.getElementById('levelName');
+      if (levelNameEl) levelNameEl.textContent = levelName;
+      var levelFill = document.getElementById('levelFill');
+      if (levelFill) {
+        var pct = Math.min(100, (xpCurrent / xpForNext) * 100);
+        levelFill.style.width = pct + '%';
+        document.getElementById('levelProgressText').textContent = xpCurrent + ' / ' + xpForNext + ' XP to ' + nextName;
+      }
+    }
+
+    function renderProgress() {
+      document.getElementById('progressStats').innerHTML =
+        '<div class="progress-stat-card"><div class="progress-stat-icon">' + I.bookmark + '</div><div class="progress-stat-value">' + state.savedPhrases.length + '</div><div class="progress-stat-label">Phrases saved</div></div>' +
+        '<div class="progress-stat-card"><div class="progress-stat-icon">' + I.check + '</div><div class="progress-stat-value">' + state.points + '</div><div class="progress-stat-label">Total XP earned</div></div>' +
+        '<div class="progress-stat-card"><div class="progress-stat-icon">' + I.message + '</div><div class="progress-stat-value">10</div><div class="progress-stat-label">Dialogues explored</div></div>' +
+        '<div class="progress-stat-card"><div class="progress-stat-icon">' + I.briefcase + '</div><div class="progress-stat-value">1</div><div class="progress-stat-label">Simulators available</div></div>';
+
+      document.getElementById('activityLog').innerHTML =
+        '<div class="activity-log-item"><div class="activity-log-dot"></div><div class="activity-log-text">Earned 60 XP in Tone Trainer</div><div class="activity-log-time">Today</div></div>' +
+        '<div class="activity-log-item"><div class="activity-log-dot"></div><div class="activity-log-text">Saved 3 new phrases</div><div class="activity-log-time">Today</div></div>' +
+        '<div class="activity-log-item"><div class="activity-log-dot"></div><div class="activity-log-text">Completed Salary Negotiation dialogue</div><div class="activity-log-time">Yesterday</div></div>' +
+        '<div class="activity-log-item muted"><div class="activity-log-dot"></div><div class="activity-log-text">Started Simulator: Price negotiation</div><div class="activity-log-time">2 days ago</div></div>';
+      
+      drawRadarChart();
+    }
+
+    function getActionTarget(target) {
+      while (target && target !== document.body) {
+        if (target.getAttribute && target.getAttribute('data-action')) return target;
+        target = target.parentNode;
+      }
+      return null;
+    }
+
+    document.body.addEventListener('click', function (e) {
+      var el = getActionTarget(e.target);
+      if (!el) return;
+
+      var action = el.getAttribute('data-action');
+
+      switch (action) {
+        case 'set-view': setView(el.getAttribute('data-view')); break;
+        case 'toggle-theme': toggleTheme(); break;
+        case 'expand-phase': expandPhase(parseInt(el.getAttribute('data-idx'), 10)); break;
+        case 'set-phrase-cat': state.activePhraseCat = el.getAttribute('data-cat'); renderPhrases(); break;
+        case 'set-phrases-tab': setPhrasesTab(el.getAttribute('data-tab')); break;
+        case 'copy-phrase': copyPhrase(el.getAttribute('data-text')); break;
+        case 'toggle-save-phrase': toggleSavePhrase(el.getAttribute('data-text'), el.getAttribute('data-cat'), el.getAttribute('data-tone')); break;
+        case 'export-saved': exportSaved(); break;
+        case 'clear-saved': clearSaved(); break;
+        case 'set-scenario': stopAudio(); state.activeScenario = el.getAttribute('data-key'); state.dialogueStep = 1; renderScenarios(); break;
+        case 'next-turn': stopAudio(); nextTurn(); break;
+        case 'prev-turn': stopAudio(); prevTurn(); break;
+        case 'toggle-audio': if (state.isSpeaking) { stopAudio(); } else { playAudio(); } break;
+        case 'set-practice': state.activePractice = el.getAttribute('data-key'); renderPractice(); break;
+        case 'check-mcq': checkMCQ(parseInt(el.getAttribute('data-idx'), 10)); break;
+        case 'next-mcq': nextMCQ(); break;
+        case 'prev-mcq': prevMCQ(); break;
+        case 'fill-gap': fillGap(parseInt(el.getAttribute('data-idx'), 10)); break;
+        case 'remove-word': removeWord(parseInt(el.getAttribute('data-idx'), 10)); break;
+        case 'next-fill': nextFill(); break;
+        case 'prev-fill': prevFill(); break;
+        case 'check-tone': checkTone(parseInt(el.getAttribute('data-idx'), 10)); break;
+        case 'next-tone': nextTone(); break;
+        case 'prev-tone': prevTone(); break;
+        case 'check-counteroffer': checkCounteroffer(); break;
+        case 'next-counter': nextCounter(); break;
+        case 'prev-counter': prevCounter(); break;
+        case 'shuffle-order': shuffleOrder(); break;
+        case 'check-order': checkOrder(); break;
+        case 'start-sim': startSim(el.getAttribute('data-key')); break;
+        case 'choose-sim': chooseSimOption(parseInt(el.getAttribute('data-idx'), 10)); break;
+        case 'next-sim': nextSimStep(el.getAttribute('data-next')); break;
+      }
+    });
+
+    document.body.addEventListener('input', function(e) {
+      var el = getActionTarget(e.target);
+      if (!el) return;
+      var action = el.getAttribute('data-action');
+      if (action === 'update-note') {
+        updateSavedNote(el.getAttribute('data-text'), el.value);
+      }
+    });
+
+    var dragSrcEl = null;
+    document.body.addEventListener('dragstart', function (e) {
+      var target = e.target;
+      while (target && target !== document.body) {
+        if (target.getAttribute && target.getAttribute('class') && target.getAttribute('class').indexOf('order-item') > -1) break;
+        target = target.parentNode;
+      }
+      if (!target || target === document.body) return;
+      dragSrcEl = parseInt(target.getAttribute('data-idx'), 10);
+      target.classList.add('dragging');
+    });
+    document.body.addEventListener('dragover', function (e) {
+      var target = e.target;
+      while (target && target !== document.body) {
+        if (target.getAttribute && target.getAttribute('class') && target.getAttribute('class').indexOf('order-item') > -1) break;
+        target = target.parentNode;
+      }
+      if (!target || target === document.body) return;
+      e.preventDefault();
+      target.classList.add('drag-over');
+    });
+    document.body.addEventListener('drop', function (e) {
+      var target = e.target;
+      while (target && target !== document.body) {
+        if (target.getAttribute && target.getAttribute('class') && target.getAttribute('class').indexOf('order-item') > -1) break;
+        target = target.parentNode;
+      }
+      if (!target || target === document.body) return;
+      e.preventDefault();
+      var targetIdx = parseInt(target.getAttribute('data-idx'), 10);
+      var draggedItem = state.orderCurrent[dragSrcEl];
+      state.orderCurrent.splice(dragSrcEl, 1);
+      state.orderCurrent.splice(targetIdx, 0, draggedItem);
+      renderPracticeCard();
+    });
+    document.body.addEventListener('dragend', function (e) {
+      var items = document.querySelectorAll('.order-item');
+      for (var i = 0; i < items.length; i++) {
+        items[i].classList.remove('dragging', 'drag-over');
+      }
+    });
+
+    function init() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      if (state.theme === 'dark') {
+        document.getElementById('themeIcon').innerHTML = '<circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />';
+      }
+      renderPhases();
+      renderPhrases();
+      renderScenarios();
+      renderRoleplays();
+      renderPractice();
+      renderSimulator();
+      renderVocab();
+      renderProgress();
+      document.getElementById('savedCount').textContent = state.savedPhrases.length;
+      updateStats();
+    }
+
+    init();
+  </script>
+</body>
+</html>
